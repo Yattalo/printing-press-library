@@ -131,8 +131,16 @@ func RetryAfter(resp *http.Response) time.Duration {
 	if header == "" {
 		return 5 * time.Second
 	}
-	if seconds, err := strconv.Atoi(header); err == nil {
-		d := time.Duration(seconds) * time.Second
+	if n, err := strconv.ParseInt(header, 10, 64); err == nil {
+		var d time.Duration
+		switch {
+		case n > 1_000_000_000_000:
+			d = time.Until(time.UnixMilli(n))
+		case n > 1_000_000_000:
+			d = time.Until(time.Unix(n, 0))
+		default:
+			d = time.Duration(n) * time.Second
+		}
 		if d > MaxRetryWait {
 			return MaxRetryWait
 		}
