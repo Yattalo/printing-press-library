@@ -9,13 +9,13 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/mvanhorn/printing-press-library/library/other/open-meteo/internal/cliutil"
+	"github.com/mvanhorn/printing-press-library/library/other/open-meteo/internal/config"
+	"github.com/mvanhorn/printing-press-library/library/other/open-meteo/internal/customertier"
 	"io"
 	"math"
 	"net/http"
 	"net/url"
-	"github.com/mvanhorn/printing-press-library/library/other/open-meteo/internal/cliutil"
-	"github.com/mvanhorn/printing-press-library/library/other/open-meteo/internal/config"
-	"github.com/mvanhorn/printing-press-library/library/other/open-meteo/internal/customertier"
 	"os"
 	"path/filepath"
 	"sort"
@@ -169,6 +169,9 @@ func (c *Client) do(method, path string, params map[string]string, body any, hea
 	var targetURL string
 	if isAbsoluteURL(path) {
 		targetURL = path
+		if override := os.Getenv("OPEN_METEO_BASE_URL"); override != "" {
+			targetURL = rewriteOpenMeteoOverride(targetURL, override)
+		}
 	} else {
 		targetURL = c.BaseURL + path
 	}
@@ -426,6 +429,25 @@ func (c *Client) refreshAccessToken() error {
 // concat with c.BaseURL must be skipped for those calls).
 func isAbsoluteURL(path string) bool {
 	return strings.HasPrefix(path, "https://") || strings.HasPrefix(path, "http://")
+}
+
+func rewriteOpenMeteoOverride(targetURL, override string) string {
+	parsedTarget, err := url.Parse(targetURL)
+	if err != nil {
+		return targetURL
+	}
+	switch parsedTarget.Host {
+	case "api.open-meteo.com", "geocoding-api.open-meteo.com", "air-quality-api.open-meteo.com", "archive-api.open-meteo.com", "climate-api.open-meteo.com", "ensemble-api.open-meteo.com", "flood-api.open-meteo.com", "marine-api.open-meteo.com", "seasonal-api.open-meteo.com":
+	default:
+		return targetURL
+	}
+	parsedOverride, err := url.Parse(strings.TrimRight(override, "/"))
+	if err != nil || parsedOverride.Scheme == "" || parsedOverride.Host == "" {
+		return targetURL
+	}
+	parsedOverride.Path = strings.TrimRight(parsedOverride.Path, "/") + parsedTarget.Path
+	parsedOverride.RawQuery = parsedTarget.RawQuery
+	return parsedOverride.String()
 }
 
 // sanitizeJSONResponse strips known JSONP/XSSI prefixes and UTF-8 BOM from
