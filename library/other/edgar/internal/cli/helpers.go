@@ -4,11 +4,11 @@
 package cli
 
 import (
-	"github.com/mvanhorn/printing-press-library/library/other/edgar/internal/client"
-	"github.com/mvanhorn/printing-press-library/library/other/edgar/internal/cliutil"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/mvanhorn/printing-press-library/library/other/edgar/internal/client"
+	"github.com/mvanhorn/printing-press-library/library/other/edgar/internal/cliutil"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 	"io"
@@ -46,7 +46,12 @@ func colorEnabled() bool {
 	return isTerminal(os.Stdout)
 }
 
+var forceTerminalForTests bool // PATCH(uca-promoted-coverage-gate): deterministic human-table coverage.
+
 func isTerminal(w io.Writer) bool {
+	if forceTerminalForTests {
+		return true
+	}
 	if f, ok := w.(*os.File); ok {
 		fi, err := f.Stat()
 		if err != nil {

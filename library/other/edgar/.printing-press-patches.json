@@ -91,6 +91,18 @@
         "SKILL.md"
       ],
       "validated_outcome": "insider_summary_test.go::TestPlanForm4Ingest_TruncatesWhenAboveCap seeds 250 Form 4 filings for a stub CIK and asserts Truncated=true + TotalInWindow=250 under the default --max-form4 200; companion tests cover the clean-bill (50 filings) and cap-disabled (max-form4=0) branches."
+    },
+    {
+      "id": "uca-promoted-coverage-gate",
+      "summary": "Add a deterministic promoted-command coverage gate for companyfacts and efts.",
+      "reason": "UCA requires every promoted CLI surface to be versioned with an agentic test gate before the package can leave library_candidate_needs_classification.",
+      "files": [
+        "Makefile",
+        "internal/cli/helpers.go",
+        "internal/cli/promoted_commands_test.go",
+        "internal/cli/promoted_efts.go"
+      ],
+      "validated_outcome": "make coverage-gate enforces at least 95% coverage on promoted_companyfacts.go and promoted_efts.go using httptest/dry-run fixtures with no live SEC calls."
     }
   ]
 }

@@ -11,6 +11,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// PATCH(uca-promoted-coverage-gate): keep the generated SEC endpoint as the
+// runtime default while allowing deterministic httptest coverage to redirect it.
+var eftsEndpoint = "https://efts.sec.gov/LATEST/search-index"
+
 func newEftsPromotedCmd(flags *rootFlags) *cobra.Command {
 	var flagForms string
 	var flagDateRange string
@@ -28,7 +32,7 @@ func newEftsPromotedCmd(flags *rootFlags) *cobra.Command {
 				return err
 			}
 
-			path := "https://efts.sec.gov/LATEST/search-index"
+			path := eftsEndpoint
 			if len(args) < 1 {
 				// JSON envelope: {error, usage}. Written first; the
 				// usageErr return preserves exit code 2 across modes.
