@@ -47,11 +47,6 @@ by file type (PDF, VID, IMG) and date range coverage.`,
 				return err
 			}
 
-			if len(agencies) == 0 {
-				fmt.Fprintln(cmd.OutOrStdout(), "No agency data found.")
-				return nil
-			}
-
 			// JSON output
 			if flags.asJSON || !isTerminal(cmd.OutOrStdout()) {
 				data, _ := json.Marshal(agencies)
