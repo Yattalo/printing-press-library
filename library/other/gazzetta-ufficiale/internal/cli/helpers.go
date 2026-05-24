@@ -45,7 +45,12 @@ func colorEnabled() bool {
 	return isTerminal(os.Stdout)
 }
 
-func isTerminal(w io.Writer) bool {
+// isTerminal is exposed as a variable so tests can monkey-patch it to
+// exercise TTY-only output paths (wantsHumanTable, printAutoTable) that
+// are otherwise unreachable when stdout is a bytes.Buffer or pipe.
+// Default behavior unchanged: real *os.File -> check char device mode;
+// anything else -> false.
+var isTerminal = func(w io.Writer) bool {
 	if f, ok := w.(*os.File); ok {
 		fi, err := f.Stat()
 		if err != nil {
@@ -719,6 +724,10 @@ func printOutputWithFlags(w io.Writer, data json.RawMessage, flags *rootFlags) e
 	// --quiet: suppress all output, exit code communicates result
 	if flags.quiet {
 		return nil
+	}
+	if flags.plain {
+		_, err := fmt.Fprintln(w, string(data))
+		return err
 	}
 	// --csv: render as CSV
 	if flags.csv {

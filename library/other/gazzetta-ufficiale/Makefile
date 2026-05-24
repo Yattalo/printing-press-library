@@ -1,10 +1,42 @@
-.PHONY: build test lint install clean
+.PHONY: build test test-rss coverage coverage-gate lint install install-mcp clean build-mcp build-all
+
+# UCA Printing Press CLI coverage standard:
+# - Threshold: 95% statement coverage on rss_*.go (Gazzetta RSS endpoints)
+# - 100% remains the architectural target; current generated defensive branches
+#   such as impossible provenance marshal errors are tracked instead of hidden.
+COVERAGE_THRESHOLD := 95
+COV_TESTS := 'Rss'
+COVERAGE_PROFILE := /tmp/gazzetta-rss-cov-$(shell pwd | shasum | awk '{print substr($$1,1,8)}').out
 
 build:
 	go build -o bin/gazzetta-ufficiale-pp-cli ./cmd/gazzetta-ufficiale-pp-cli
 
 test:
 	go test ./...
+
+test-rss:
+	go test ./internal/cli/ -run $(COV_TESTS) -v
+
+coverage:
+	go test ./internal/cli/ -run $(COV_TESTS) -coverprofile=$(COVERAGE_PROFILE)
+	go tool cover -func=$(COVERAGE_PROFILE) | grep 'rss_'
+	@echo ""
+	@echo "HTML: go tool cover -html=$(COVERAGE_PROFILE) -o /tmp/coverage.html && open /tmp/coverage.html"
+
+coverage-gate: coverage
+	@echo ""
+	@echo "Enforcing coverage threshold: $(COVERAGE_THRESHOLD)% per Gazzetta RSS file"
+	@go tool cover -func=$(COVERAGE_PROFILE) | grep 'rss_' | awk -v th=$(COVERAGE_THRESHOLD) ' \
+		{ \
+			pct = $$NF; gsub(/%/, "", pct); pct += 0; \
+			if (pct < th) { \
+				printf "FAIL: %s = %s%% (below %s%%)\n", $$1, pct, th; \
+				fail = 1; \
+			} else { \
+				printf "OK:   %s = %s%%\n", $$1, pct; \
+			} \
+		} \
+		END { exit fail+0 }'
 
 lint:
 	golangci-lint run

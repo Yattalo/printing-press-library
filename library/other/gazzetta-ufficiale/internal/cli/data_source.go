@@ -109,7 +109,9 @@ func resolveRead(ctx context.Context, c *client.Client, flags *rootFlags, resour
 	default: // "auto"
 		data, err := c.GetWithHeaders(path, params, headers)
 		if err == nil {
-			writeThroughCache(ctx, resourceType, data)
+			if !c.DryRun {
+				writeThroughCache(ctx, resourceType, data)
+			}
 			return data, attachFreshness(DataProvenance{Source: "live"}, flags), nil
 		}
 		if !isNetworkError(err) {
@@ -145,7 +147,9 @@ func resolvePaginatedRead(ctx context.Context, c *client.Client, flags *rootFlag
 	default: // "auto"
 		data, err := paginatedGet(c, path, params, headers, fetchAll, cursorParam, nextCursorPath, hasMoreField)
 		if err == nil {
-			writeThroughCache(ctx, resourceType, data)
+			if !c.DryRun {
+				writeThroughCache(ctx, resourceType, data)
+			}
 			return data, attachFreshness(DataProvenance{Source: "live"}, flags), nil
 		}
 		if !isNetworkError(err) {
