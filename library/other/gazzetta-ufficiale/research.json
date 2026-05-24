@@ -1,0 +1,145 @@
+{
+  "api_name": "gazzetta-ufficiale",
+  "novelty_score": 7,
+  "alternatives": [],
+  "gaps": [
+    "RSS feeds are live and useful, but archive/sommario/permalink page capture is still a later hardening step."
+  ],
+  "patterns": [
+    "official-rss",
+    "public-read-only",
+    "agent-native-regulatory-capture"
+  ],
+  "recommendation": "proceed",
+  "researched_at": "2026-05-24T14:10:00Z",
+  "novel_features": [
+    {
+      "name": "Serie Generale RSS",
+      "command": "rss serie-generale",
+      "description": "Fetch the official Serie Generale RSS feed from the live Gazzetta Ufficiale site.",
+      "rationale": "Pins the discovered official /rss/SG endpoint into an agent-friendly CLI instead of relying on guessed URLs.",
+      "example": "gazzetta-ufficiale-pp-cli rss serie-generale --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when Alterego needs the primary daily national regulatory feed with traceable command evidence.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Corte Costituzionale RSS",
+      "command": "rss corte-costituzionale",
+      "description": "Fetch the official Corte Costituzionale RSS feed.",
+      "rationale": "Preserves a verified official Gazzetta RSS slug for constitutional-court updates.",
+      "example": "gazzetta-ufficiale-pp-cli rss corte-costituzionale --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when legal monitoring needs constitutional-court publications as a separate source.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Unione Europea RSS",
+      "command": "rss unione-europea",
+      "description": "Fetch the official Unione Europea RSS feed.",
+      "rationale": "Separates EU-related Gazzetta publications into a dedicated command path for agents.",
+      "example": "gazzetta-ufficiale-pp-cli rss unione-europea --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when monitoring EU acts and notices published through the Italian Gazzetta surface.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Regioni RSS",
+      "command": "rss regioni",
+      "description": "Fetch the official Regioni RSS feed.",
+      "rationale": "Keeps regional publications discoverable without scraping a broad HTML search result page.",
+      "example": "gazzetta-ufficiale-pp-cli rss regioni --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when an agent needs region-specific regulatory publications with a narrow source.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Concorsi RSS",
+      "command": "rss concorsi",
+      "description": "Fetch the official Concorsi ed Esami RSS feed.",
+      "rationale": "Turns a public competition feed into a repeatable command for downstream watches.",
+      "example": "gazzetta-ufficiale-pp-cli rss concorsi --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when tracking public competitions or examination notices.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Contratti Pubblici RSS",
+      "command": "rss contratti-pubblici",
+      "description": "Fetch the official Contratti Pubblici RSS feed.",
+      "rationale": "Exposes public-contract notices as a dedicated low-noise CLI command.",
+      "example": "gazzetta-ufficiale-pp-cli rss contratti-pubblici --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when procurement or tender monitoring needs the official Gazzetta feed.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Parte Seconda RSS",
+      "command": "rss parte-seconda",
+      "description": "Fetch the official Parte II - Foglio delle inserzioni RSS feed.",
+      "rationale": "Keeps insertion notices available through the same tested CLI interface as the other official feeds.",
+      "example": "gazzetta-ufficiale-pp-cli rss parte-seconda --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when agents need the Parte II publication stream without opening the Gazzetta web UI.",
+      "group": "Official RSS feeds"
+    }
+  ],
+  "novel_features_built": [
+    {
+      "name": "Serie Generale RSS",
+      "command": "rss serie-generale",
+      "description": "Fetch the official Serie Generale RSS feed from the live Gazzetta Ufficiale site.",
+      "rationale": "Pins the discovered official /rss/SG endpoint into an agent-friendly CLI instead of relying on guessed URLs.",
+      "example": "gazzetta-ufficiale-pp-cli rss serie-generale --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when Alterego needs the primary daily national regulatory feed with traceable command evidence.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Corte Costituzionale RSS",
+      "command": "rss corte-costituzionale",
+      "description": "Fetch the official Corte Costituzionale RSS feed.",
+      "rationale": "Preserves a verified official Gazzetta RSS slug for constitutional-court updates.",
+      "example": "gazzetta-ufficiale-pp-cli rss corte-costituzionale --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when legal monitoring needs constitutional-court publications as a separate source.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Unione Europea RSS",
+      "command": "rss unione-europea",
+      "description": "Fetch the official Unione Europea RSS feed.",
+      "rationale": "Separates EU-related Gazzetta publications into a dedicated command path for agents.",
+      "example": "gazzetta-ufficiale-pp-cli rss unione-europea --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when monitoring EU acts and notices published through the Italian Gazzetta surface.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Regioni RSS",
+      "command": "rss regioni",
+      "description": "Fetch the official Regioni RSS feed.",
+      "rationale": "Keeps regional publications discoverable without scraping a broad HTML search result page.",
+      "example": "gazzetta-ufficiale-pp-cli rss regioni --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when an agent needs region-specific regulatory publications with a narrow source.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Concorsi RSS",
+      "command": "rss concorsi",
+      "description": "Fetch the official Concorsi ed Esami RSS feed.",
+      "rationale": "Turns a public competition feed into a repeatable command for downstream watches.",
+      "example": "gazzetta-ufficiale-pp-cli rss concorsi --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when tracking public competitions or examination notices.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Contratti Pubblici RSS",
+      "command": "rss contratti-pubblici",
+      "description": "Fetch the official Contratti Pubblici RSS feed.",
+      "rationale": "Exposes public-contract notices as a dedicated low-noise CLI command.",
+      "example": "gazzetta-ufficiale-pp-cli rss contratti-pubblici --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when procurement or tender monitoring needs the official Gazzetta feed.",
+      "group": "Official RSS feeds"
+    },
+    {
+      "name": "Parte Seconda RSS",
+      "command": "rss parte-seconda",
+      "description": "Fetch the official Parte II - Foglio delle inserzioni RSS feed.",
+      "rationale": "Keeps insertion notices available through the same tested CLI interface as the other official feeds.",
+      "example": "gazzetta-ufficiale-pp-cli rss parte-seconda --agent --no-cache --timeout 15s",
+      "why_it_matters": "Use this when agents need the Parte II publication stream without opening the Gazzetta web UI.",
+      "group": "Official RSS feeds"
+    }
+  ]
+}

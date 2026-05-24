@@ -1,0 +1,827 @@
+{
+  "dir": "/Users/luckyluke/printing-press/library/gazzetta-ufficiale",
+  "binary": "/Users/luckyluke/printing-press/library/gazzetta-ufficiale/gazzetta-ufficiale",
+  "level": "full",
+  "verdict": "PASS",
+  "matrix_size": 55,
+  "passed": 55,
+  "failed": 0,
+  "skipped": 30,
+  "commands": [
+    "api",
+    "doctor",
+    "feedback list",
+    "home",
+    "import",
+    "profile delete",
+    "profile list",
+    "profile save",
+    "profile show",
+    "profile use",
+    "rss concorsi",
+    "rss contratti-pubblici",
+    "rss corte-costituzionale",
+    "rss parte-seconda",
+    "rss regioni",
+    "rss serie-generale",
+    "rss unione-europea",
+    "sync",
+    "which",
+    "workflow archive",
+    "workflow status"
+  ],
+  "tests": [
+    {
+      "command": "api",
+      "kind": "help",
+      "args": [
+        "api",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Browse and call any API endpoint using the raw interface names.\n\nThe friendly top-level commands cover the most common operations.\nThis command provides access to ALL endpoints for power users and\nagents that need full API coverage.\n\nRun 'api' with no arguments to list all interfaces.\nRun 'api \u003cinterface\u003e' to see that interface's methods.\n\nUsage:\n  gazzetta-ufficiale-pp-cli api [interface] [flags]\n\nExamples:\n  # List all available interfaces\n  gazzetta-ufficiale-pp-cli api\n\n  # Show methods for a specific interface\n  gazzetta-ufficiale-pp-cli api \u003cinterface-name\u003e\n\nFlags:\n  -h, --help   help for api\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "api",
+      "kind": "happy_path",
+      "args": null,
+      "status": "skip",
+      "reason": "command path [api] has fewer segments than placeholders (1)"
+    },
+    {
+      "command": "api",
+      "kind": "json_fidelity",
+      "args": null,
+      "status": "skip",
+      "reason": "command path [api] has fewer segments than placeholders (1)"
+    },
+    {
+      "command": "api",
+      "kind": "error_path",
+      "args": [
+        "api",
+        "__printing_press_invalid__"
+      ],
+      "status": "pass",
+      "exit_code": 1,
+      "output_sample": "Error: interface \"__printing_press_invalid__\" not found. Run 'gazzetta-ufficiale-pp-cli api' to list all interfaces\n"
+    },
+    {
+      "command": "doctor",
+      "kind": "help",
+      "args": [
+        "doctor",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Check CLI health\n\nUsage:\n  gazzetta-ufficiale-pp-cli doctor [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli doctor\n  gazzetta-ufficiale-pp-cli doctor --json\n  gazzetta-ufficiale-pp-cli doctor --fail-on warn\n\nFlags:\n      --fail-on string   Exit non-zero when a health level is reached: stale, error. Default is never.\n  -h, --help             help for doctor\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "doctor",
+      "kind": "happy_path",
+      "args": [
+        "doctor"
+      ],
+      "status": "pass",
+      "output_sample": "  OK Config: ok\n  OK Auth: not required\n  OK API: reachable\n  config_path: /var/folders/f7/z2bdnss97c1_5qssbs1wpyfc0000gq/T/printing-press-subprocess-898193721/.config/gazzetta-ufficiale-pp-cli/config.toml\n  base_url: https://www.gazzettaufficiale.it\n  version: 1.0.0\n  INFO Cache: unknown\n    db_path: /var/folders/f7/z2bdnss97c1_5qssbs1wpyfc0000gq/T/printing-press-subprocess-898193721/.local/share/gazzetta-ufficiale-pp-cli/data.db\n    hint: Database not created yet; run 'gazzetta-ufficiale-pp-cli sync' to hydrate.\n"
+    },
+    {
+      "command": "doctor",
+      "kind": "json_fidelity",
+      "args": [
+        "doctor",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"api\": \"reachable\",\n  \"auth\": \"not required\",\n  \"base_url\": \"https://www.gazzettaufficiale.it\",\n  \"cache\": {\n    \"db_path\": \"/var/folders/f7/z2bdnss97c1_5qssbs1wpyfc0000gq/T/printing-press-subprocess-898193721/.local/share/gazzetta-ufficiale-pp-cli/data.db\",\n    \"hint\": \"Database not created yet; run 'gazzetta-ufficiale-pp-cli sync' to hydrate.\",\n    \"status\": \"unknown\"\n  },\n  \"config\": \"ok\",\n  \"config_path\": \"/var/folders/f7/z2bdnss97c1_5qssbs1wpyfc0000gq/T/printing-press-subprocess-898193721/.config/gazzetta-ufficiale-pp-cli/config.toml\",\n  \"version\": \"1.0.0\"\n}\n"
+    },
+    {
+      "command": "doctor",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "feedback list",
+      "kind": "help",
+      "args": [
+        "feedback",
+        "list",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "List recent feedback entries\n\nUsage:\n  gazzetta-ufficiale-pp-cli feedback list [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli feedback list\n  gazzetta-ufficiale-pp-cli feedback list --limit 5\n  gazzetta-ufficiale-pp-cli feedback list --json\n\nFlags:\n  -h, --help        help for list\n      --limit int   Maximum number of recent entries to return (default 20)\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "feedback list",
+      "kind": "happy_path",
+      "args": [
+        "feedback",
+        "list"
+      ],
+      "status": "pass"
+    },
+    {
+      "command": "feedback list",
+      "kind": "json_fidelity",
+      "args": [
+        "feedback",
+        "list",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "[]\n"
+    },
+    {
+      "command": "feedback list",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "home",
+      "kind": "help",
+      "args": [
+        "home",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Shortcut for 'home get'. Fetch the public home page for reachability and scrape-based discovery\n\nUsage:\n  gazzetta-ufficiale-pp-cli home [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli home\n\nFlags:\n  -h, --help   help for home\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "home",
+      "kind": "happy_path",
+      "args": [
+        "home"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\n\\n\\n\\n\\n\\n\\u003c!DOCTYPE html\\u003e\\u003c!-- 002_053-ACCESS-4.1.1 -LV_A --\\u003e\\n\\u003c!--002_053-ACCES- 3.1.1 -LV_A --\\u003e  \\n\\u003chtml xmlns=\\\"http://www.w3.org/1999/xhtml\\\" lang=\\\"it\\\"\\u003e\\n\\u003chead\\u003e\\n\\t\\n\\t\\u003ctitle\\u003eGazzetta Ufficiale\\u003c/title\\u003e\\n\\t\\u003c!--002_053-ACCES- 4.1.1 -LV_A --\\u003e \\n    \\u003cmeta content=\\\"IE=edge\\\" http-equiv=\\\"X-UA-Compatible\\\"\\u003e\\n    \\u003cmeta http-equiv=\\\"content-type\\\" content=\\\"text/html; charset=UTF-8\\\" /\\u003e\\n\\t\\n\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/themes/pascal/pascal.css\\\" type=\\\"text/css\\\" media=\\\"screen\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/themes/default/default.css\\\" type=\\\"text/css\\\" media=\\\"screen\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/themes/orman/orman.css\\\" type=\\\"text/css\\\" media=\\\"screen\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/nivo-slider.css\\\" type=\\\"text/css\\\" media=\\\"screen\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/reset.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/text.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/style.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/960.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/ricerca.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/scrollNews.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/gu_.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/jquery.js\\\"\\u003e\\u003c/script\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/jquery-ui.min.js\\\"\\u003e\\u003c/script\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/jquery-ui.js\\\"\\u003e\\u003c/script\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/jquery.nivo.slider.pack.js\\\"\\u003e\\u003c/script\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/newsSlider.js\\\"\\u003e\\u003c/script\\u003e\\n   \\n   \\u003clink rel=\\\"shortcut icon\\\"  href=\\\"/resources/img/favicon.ico\\\"/\\u003e\\n   \\u003clink rel=\\\"apple-touch-icon\\\" href=\\\"/resources/img/apple-touch-icon.png\\\"\\u003e\\n\\u003c/head\\u003e\\n\\n\\n\\u003cbody\\u003e\\n\\t\\n\\n\\n\\u003c!-- Costanti EL --\\u003e\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\u003c!-- Fine costanti EL --\\u003e\\n\\t\\n\\n\\n\\n\\n\\n\\n\\u003cdiv class=\\\"head\\\"\\u003e\\n\\t\\u003cdiv class=\\\"flag\\\"\\u003e \\u003c!-- VSADC01-DISABILITA COGNITIVA -ADEGUAMENTI NECESSARI --\\u003e\\n\\t\\u003c!-- Bugfix banner --\\u003e\\n\\t\\t\\u003cdiv class=\\\"logo\\\"\\u003e\\u003c!--002_053-ACCES-1.1.1-LV_A --\\u003e\\n\\t\\t\\t\\u003ca href=\\\"/home\\\" title=\\\"Home\\\"\\u003e\\n\\t\\t\\t\\t\\u003cimg src=\\\"/resources/img/logo.png\\\" alt=\\\"logo gazzetta ufficiale\\\"/\\u003e\\n\\t    \\t\\u003c/a\\u003e\\n\\t    \\u003c/div\\u003e\\n\\t    \\n\\t    \\u003cdiv class=\\\"welcome\\\"\\u003e\\n\\t\\t\\t\\u003ca href=\\\"/home\\\" class=\\\"backhome\\\" title=\\\"backhome\\\"\\u003eHome\\u003c/a\\u003e\\n\\t\\t\\u003c/div\\u003e\\n\\t\\t\\t   \\n\\n\\t\\t\\u003c/div\\u003e\\n\\n\\n\\n\\t\\u003c/div\\u003e\\n\\u003c/div\\u003e\\n\\n\\n\\n\\t\\n\\t\\u003cdiv class=\\\"main_menu\\\"\\u003e\\n\\t\\t\\n\\n\\n\\n\\n\\n\\n\\n\\n\\u003cdiv class=\\\"menu_wrapper\\\"\\u003e\\n\\t\\u003cul\\u003e\\n\\n    \\t\\u003c!--\\u003cli\\u003e\\u003ca href=\\\"/home\\\"\\u003ehome\\u003c/a\\u003e\\u003c/li\\u003e--\\u003e\\n\\n\\n\\n        \\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=gazzettaUfficiale\\\" title=\\\"La gazzetta ufficiale\\\"\\u003ela gazzetta ufficiale\\u003c/a\\u003e\\u003c/li\\u003e\\n\\t    \\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=modalitaConsultazione\\\" title=\\\"Guida all'uso\\\"\\u003eguida all'uso\\u003c/a\\u003e\\u003c/li\\u003e\\n\\t    \\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=faq\\\" title=\\\"f.a.q\\\"\\u003ef.a.q.\\u003c/a\\u003e\\u003c/li\\u003e\\n\\t   \\n\\t\\t\\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=modalitaInserzioni\\\" title=\\\"Inserzioni\\\"\\u003einserzioni\\u003c/a\\u003e\\u003c/li\\u003e    \\n\\t    \\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=abbonament…[truncated]"
+    },
+    {
+      "command": "home",
+      "kind": "json_fidelity",
+      "args": [
+        "home",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\n\\n\\n\\n\\n\\n\\u003c!DOCTYPE html\\u003e\\u003c!-- 002_053-ACCESS-4.1.1 -LV_A --\\u003e\\n\\u003c!--002_053-ACCES- 3.1.1 -LV_A --\\u003e  \\n\\u003chtml xmlns=\\\"http://www.w3.org/1999/xhtml\\\" lang=\\\"it\\\"\\u003e\\n\\u003chead\\u003e\\n\\t\\n\\t\\u003ctitle\\u003eGazzetta Ufficiale\\u003c/title\\u003e\\n\\t\\u003c!--002_053-ACCES- 4.1.1 -LV_A --\\u003e \\n    \\u003cmeta content=\\\"IE=edge\\\" http-equiv=\\\"X-UA-Compatible\\\"\\u003e\\n    \\u003cmeta http-equiv=\\\"content-type\\\" content=\\\"text/html; charset=UTF-8\\\" /\\u003e\\n\\t\\n\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/themes/pascal/pascal.css\\\" type=\\\"text/css\\\" media=\\\"screen\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/themes/default/default.css\\\" type=\\\"text/css\\\" media=\\\"screen\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/themes/orman/orman.css\\\" type=\\\"text/css\\\" media=\\\"screen\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/nivo-slider.css\\\" type=\\\"text/css\\\" media=\\\"screen\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/reset.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/text.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/style.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/960.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/ricerca.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/scrollNews.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003clink rel=\\\"stylesheet\\\" href=\\\"/resources/css/gu_.css\\\" type=\\\"text/css\\\" /\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/jquery.js\\\"\\u003e\\u003c/script\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/jquery-ui.min.js\\\"\\u003e\\u003c/script\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/jquery-ui.js\\\"\\u003e\\u003c/script\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/jquery.nivo.slider.pack.js\\\"\\u003e\\u003c/script\\u003e\\n\\u003cscript type=\\\"text/javascript\\\" src=\\\"/resources/js/newsSlider.js\\\"\\u003e\\u003c/script\\u003e\\n   \\n   \\u003clink rel=\\\"shortcut icon\\\"  href=\\\"/resources/img/favicon.ico\\\"/\\u003e\\n   \\u003clink rel=\\\"apple-touch-icon\\\" href=\\\"/resources/img/apple-touch-icon.png\\\"\\u003e\\n\\u003c/head\\u003e\\n\\n\\n\\u003cbody\\u003e\\n\\t\\n\\n\\n\\u003c!-- Costanti EL --\\u003e\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\u003c!-- Fine costanti EL --\\u003e\\n\\t\\n\\n\\n\\n\\n\\n\\n\\u003cdiv class=\\\"head\\\"\\u003e\\n\\t\\u003cdiv class=\\\"flag\\\"\\u003e \\u003c!-- VSADC01-DISABILITA COGNITIVA -ADEGUAMENTI NECESSARI --\\u003e\\n\\t\\u003c!-- Bugfix banner --\\u003e\\n\\t\\t\\u003cdiv class=\\\"logo\\\"\\u003e\\u003c!--002_053-ACCES-1.1.1-LV_A --\\u003e\\n\\t\\t\\t\\u003ca href=\\\"/home\\\" title=\\\"Home\\\"\\u003e\\n\\t\\t\\t\\t\\u003cimg src=\\\"/resources/img/logo.png\\\" alt=\\\"logo gazzetta ufficiale\\\"/\\u003e\\n\\t    \\t\\u003c/a\\u003e\\n\\t    \\u003c/div\\u003e\\n\\t    \\n\\t    \\u003cdiv class=\\\"welcome\\\"\\u003e\\n\\t\\t\\t\\u003ca href=\\\"/home\\\" class=\\\"backhome\\\" title=\\\"backhome\\\"\\u003eHome\\u003c/a\\u003e\\n\\t\\t\\u003c/div\\u003e\\n\\t\\t\\t   \\n\\n\\t\\t\\u003c/div\\u003e\\n\\n\\n\\n\\t\\u003c/div\\u003e\\n\\u003c/div\\u003e\\n\\n\\n\\n\\t\\n\\t\\u003cdiv class=\\\"main_menu\\\"\\u003e\\n\\t\\t\\n\\n\\n\\n\\n\\n\\n\\n\\n\\u003cdiv class=\\\"menu_wrapper\\\"\\u003e\\n\\t\\u003cul\\u003e\\n\\n    \\t\\u003c!--\\u003cli\\u003e\\u003ca href=\\\"/home\\\"\\u003ehome\\u003c/a\\u003e\\u003c/li\\u003e--\\u003e\\n\\n\\n\\n        \\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=gazzettaUfficiale\\\" title=\\\"La gazzetta ufficiale\\\"\\u003ela gazzetta ufficiale\\u003c/a\\u003e\\u003c/li\\u003e\\n\\t    \\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=modalitaConsultazione\\\" title=\\\"Guida all'uso\\\"\\u003eguida all'uso\\u003c/a\\u003e\\u003c/li\\u003e\\n\\t    \\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=faq\\\" title=\\\"f.a.q\\\"\\u003ef.a.q.\\u003c/a\\u003e\\u003c/li\\u003e\\n\\t   \\n\\t\\t\\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=modalitaInserzioni\\\" title=\\\"Inserzioni\\\"\\u003einserzioni\\u003c/a\\u003e\\u003c/li\\u003e    \\n\\t    \\u003cli\\u003e\\u003ca href=\\\"/caricaHtml?nomeTiles=abbonament…[truncated]"
+    },
+    {
+      "command": "home",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "import",
+      "kind": "help",
+      "args": [
+        "import",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Import data from a JSONL file by issuing POST requests for each record.\nEach line must be a valid JSON object. Failed records are logged to stderr\nbut do not stop the import.\n\nUsage:\n  gazzetta-ufficiale-pp-cli import \u003cresource\u003e [flags]\n\nExamples:\n  # Import from a JSONL file\n  gazzetta-ufficiale-pp-cli import \u003cresource\u003e --input data.jsonl\n\n  # Dry-run to preview without sending\n  gazzetta-ufficiale-pp-cli import \u003cresource\u003e --input data.jsonl --dry-run\n\n  # Import from stdin\n  cat data.jsonl | gazzetta-ufficiale-pp-cli import \u003cresource\u003e --input -\n\nFlags:\n      --batch-size int   Records per batch (future: batch API support) (default 1)\n      --dry-run          Preview import without sending requests\n  -h, --help             help for import\n  -i, --input string     Input JSONL file path (use - for stdin)\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "import",
+      "kind": "happy_path",
+      "args": null,
+      "status": "skip",
+      "reason": "command path [import] has fewer segments than placeholders (1)"
+    },
+    {
+      "command": "import",
+      "kind": "json_fidelity",
+      "args": null,
+      "status": "skip",
+      "reason": "command path [import] has fewer segments than placeholders (1)"
+    },
+    {
+      "command": "import",
+      "kind": "error_path",
+      "args": [
+        "import",
+        "__printing_press_invalid__"
+      ],
+      "status": "pass",
+      "exit_code": 2,
+      "output_sample": "Error: required flag(s) \"input\" not set\n"
+    },
+    {
+      "command": "profile delete",
+      "kind": "help",
+      "args": [
+        "profile",
+        "delete",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Remove a profile\n\nUsage:\n  gazzetta-ufficiale-pp-cli profile delete \u003cname\u003e [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli profile delete my-defaults --yes\n  gazzetta-ufficiale-pp-cli profile delete old-profile --yes --json\n\nFlags:\n  -h, --help   help for delete\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "profile delete",
+      "kind": "happy_path",
+      "args": null,
+      "status": "skip",
+      "reason": "non-id positional \"name\" at depth 0"
+    },
+    {
+      "command": "profile delete",
+      "kind": "json_fidelity",
+      "args": null,
+      "status": "skip",
+      "reason": "non-id positional \"name\" at depth 0"
+    },
+    {
+      "command": "profile delete",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "mutating command; error_path would call live API without --dry-run"
+    },
+    {
+      "command": "profile delete",
+      "kind": "error_path_real",
+      "args": null,
+      "status": "skip",
+      "reason": "non-id positional \"name\" at depth 0"
+    },
+    {
+      "command": "profile list",
+      "kind": "help",
+      "args": [
+        "profile",
+        "list",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "List saved profiles\n\nUsage:\n  gazzetta-ufficiale-pp-cli profile list [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli profile list\n  gazzetta-ufficiale-pp-cli profile list --json\n\nFlags:\n  -h, --help   help for list\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "profile list",
+      "kind": "happy_path",
+      "args": [
+        "profile",
+        "list"
+      ],
+      "status": "pass",
+      "output_sample": "NAME  FIELDS  DESCRIPTION\n"
+    },
+    {
+      "command": "profile list",
+      "kind": "json_fidelity",
+      "args": [
+        "profile",
+        "list",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "[]\n"
+    },
+    {
+      "command": "profile list",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "profile save",
+      "kind": "help",
+      "args": [
+        "profile",
+        "save",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Captures every flag explicitly set on the invocation and stores\nthem under \u003cname\u003e. To update an existing profile, run save again; the\nentry is replaced.\n\nTo avoid creating empty profiles, at least one non-default flag must be\npresent (other than --profile and --config).\n\nUsage:\n  gazzetta-ufficiale-pp-cli profile save \u003cname\u003e [--\u003cflag\u003e \u003cvalue\u003e ...] [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli profile save my-defaults --json --compact\n  gazzetta-ufficiale-pp-cli profile save tonight-defaults --region US\n\nFlags:\n      --description string   Short description shown in 'profile list'\n  -h, --help                 help for save\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "profile save",
+      "kind": "happy_path",
+      "args": null,
+      "status": "skip",
+      "reason": "non-id positional \"name\" at depth 0"
+    },
+    {
+      "command": "profile save",
+      "kind": "json_fidelity",
+      "args": null,
+      "status": "skip",
+      "reason": "non-id positional \"name\" at depth 0"
+    },
+    {
+      "command": "profile save",
+      "kind": "error_path",
+      "args": [
+        "profile",
+        "save",
+        "__printing_press_invalid__"
+      ],
+      "status": "pass",
+      "exit_code": 1,
+      "output_sample": "Error: no non-default flags set - pass at least one flag to save into \"__printing_press_invalid__\"\n"
+    },
+    {
+      "command": "profile show",
+      "kind": "help",
+      "args": [
+        "profile",
+        "show",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Show a profile's values as JSON\n\nUsage:\n  gazzetta-ufficiale-pp-cli profile show \u003cname\u003e [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli profile show my-defaults\n  gazzetta-ufficiale-pp-cli profile show tonight-defaults --json\n\nFlags:\n  -h, --help   help for show\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "profile show",
+      "kind": "happy_path",
+      "args": null,
+      "status": "skip",
+      "reason": "non-id positional \"name\" at depth 0"
+    },
+    {
+      "command": "profile show",
+      "kind": "json_fidelity",
+      "args": null,
+      "status": "skip",
+      "reason": "non-id positional \"name\" at depth 0"
+    },
+    {
+      "command": "profile show",
+      "kind": "error_path",
+      "args": [
+        "profile",
+        "show",
+        "__printing_press_invalid__"
+      ],
+      "status": "pass",
+      "exit_code": 1,
+      "output_sample": "Error: profile \"__printing_press_invalid__\" not found\n"
+    },
+    {
+      "command": "profile use",
+      "kind": "help",
+      "args": [
+        "profile",
+        "use",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Print the flag values a profile will apply (does not execute anything)\n\nUsage:\n  gazzetta-ufficiale-pp-cli profile use \u003cname\u003e [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli profile use my-defaults\n  gazzetta-ufficiale-pp-cli profile use tonight-defaults --json\n\nFlags:\n  -h, --help   help for use\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "profile use",
+      "kind": "happy_path",
+      "args": null,
+      "status": "skip",
+      "reason": "non-id positional \"name\" at depth 0"
+    },
+    {
+      "command": "profile use",
+      "kind": "json_fidelity",
+      "args": null,
+      "status": "skip",
+      "reason": "non-id positional \"name\" at depth 0"
+    },
+    {
+      "command": "profile use",
+      "kind": "error_path",
+      "args": [
+        "profile",
+        "use",
+        "__printing_press_invalid__"
+      ],
+      "status": "pass",
+      "exit_code": 1,
+      "output_sample": "Error: profile \"__printing_press_invalid__\" not found\n"
+    },
+    {
+      "command": "rss concorsi",
+      "kind": "help",
+      "args": [
+        "rss",
+        "concorsi",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Fetch Concorsi ed Esami RSS feed\n\nUsage:\n  gazzetta-ufficiale-pp-cli rss concorsi [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli rss concorsi\n\nFlags:\n  -h, --help   help for concorsi\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "rss concorsi",
+      "kind": "happy_path",
+      "args": [
+        "rss",
+        "concorsi"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 4a Serie Speciale - Concorsi ed esami - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/22/39/S4/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 4a Serie Speciale - Concorsi ed Esami n. 39 del 22-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'ECONOMIA E DELLE FINANZE - AVVISO\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02834/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eIscrizione nel registro dei revisori legali di quaranta nominativi. \\r\\n(26E02834)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'ECONOMIA E DELLE FINANZE - AVVISO\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02984/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eCancellazione dal registro dei revisori legali \\r\\n                    di una societa' di revisione \\r\\n \\r\\n(26E02984)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELLE INFRASTRUTTURE E DEI TRASPORTI - CONCORSO (scad. 21 giugno 2026)\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02835/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConcorso pubblico per la copertura di un posto  di  ormeggiatore  nel\\r\\n  gruppo ormeggiatori dei porti di Monfalcone e Porto  Nogaro,  della\\r\\n  Capitaneria di porto Monfalcone. \\r\\n(26E02835)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'INTERNO - GRADUATORIA\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E03019/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eScioglimento della riserva e  inserimento,  a  pieno  titolo,  di  un\\r\\n  candidato nella graduatoria di merito  e  nella  dichiarazione  dei\\r\\n  vincitori del concorso  pubblico,  per  titoli  ed  esami,  per  il\\r\\n  reclutamento  di  cinquecentocinquantanove  allievi  agenti   della\\r\\n  Polizia di Stato, riservato ai volontari in ferma prefissata di  un\\r\\n  anno o quadriennale ovvero in rafferma annuale. \\r\\n(26E03019)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eLEGA ITALIANA PER LA LOTTA CONTRO I TUMORI - CONCORSO (scad. 6 luglio 2026)\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02833/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConferimento dell'incarico di direttore generale \\r\\n \\r\\n(26E02833)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eCONSIGLIO NAZIONALE DELLE RICERCHE - ISTITUTO PER LA BIOECONOMIA DI SESTO FIORENTINO - CONCORSO (scad. 6 giugno 2026)\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02831/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConferimento, per titoli e colloquio, di una borsa di ricerca \\r\\n                da usufruirsi presso la sede di Roma \\r\\n \\r\\n(26E02831)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/it…[truncated]"
+    },
+    {
+      "command": "rss concorsi",
+      "kind": "json_fidelity",
+      "args": [
+        "rss",
+        "concorsi",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 4a Serie Speciale - Concorsi ed esami - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/22/39/S4/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 4a Serie Speciale - Concorsi ed Esami n. 39 del 22-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'ECONOMIA E DELLE FINANZE - AVVISO\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02834/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eIscrizione nel registro dei revisori legali di quaranta nominativi. \\r\\n(26E02834)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'ECONOMIA E DELLE FINANZE - AVVISO\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02984/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eCancellazione dal registro dei revisori legali \\r\\n                    di una societa' di revisione \\r\\n \\r\\n(26E02984)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELLE INFRASTRUTTURE E DEI TRASPORTI - CONCORSO (scad. 21 giugno 2026)\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02835/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConcorso pubblico per la copertura di un posto  di  ormeggiatore  nel\\r\\n  gruppo ormeggiatori dei porti di Monfalcone e Porto  Nogaro,  della\\r\\n  Capitaneria di porto Monfalcone. \\r\\n(26E02835)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'INTERNO - GRADUATORIA\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E03019/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eScioglimento della riserva e  inserimento,  a  pieno  titolo,  di  un\\r\\n  candidato nella graduatoria di merito  e  nella  dichiarazione  dei\\r\\n  vincitori del concorso  pubblico,  per  titoli  ed  esami,  per  il\\r\\n  reclutamento  di  cinquecentocinquantanove  allievi  agenti   della\\r\\n  Polizia di Stato, riservato ai volontari in ferma prefissata di  un\\r\\n  anno o quadriennale ovvero in rafferma annuale. \\r\\n(26E03019)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eLEGA ITALIANA PER LA LOTTA CONTRO I TUMORI - CONCORSO (scad. 6 luglio 2026)\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02833/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConferimento dell'incarico di direttore generale \\r\\n \\r\\n(26E02833)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eCONSIGLIO NAZIONALE DELLE RICERCHE - ISTITUTO PER LA BIOECONOMIA DI SESTO FIORENTINO - CONCORSO (scad. 6 giugno 2026)\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/26E02831/S4\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConferimento, per titoli e colloquio, di una borsa di ricerca \\r\\n                da usufruirsi presso la sede di Roma \\r\\n \\r\\n(26E02831)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/it…[truncated]"
+    },
+    {
+      "command": "rss concorsi",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "rss contratti-pubblici",
+      "kind": "help",
+      "args": [
+        "rss",
+        "contratti-pubblici",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Fetch Contratti Pubblici RSS feed\n\nUsage:\n  gazzetta-ufficiale-pp-cli rss contratti-pubblici [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli rss contratti-pubblici\n\nFlags:\n  -h, --help   help for contratti-pubblici\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "rss contratti-pubblici",
+      "kind": "happy_path",
+      "args": [
+        "rss",
+        "contratti-pubblici"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 5a Serie Speciale - Contratti Pubblici - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/22/57/S5/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 5a Serie Speciale - Contratti Pubblici n. 57 del 22-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eCOMUNE DI VINCI\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/TX26BFF245/S5\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eVariante in corso d'opera \\r\\n \\r\\n(TX26BFF245)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eARPA PUGLIA\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/TX26BFM243/S5\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eManifestazione di interesse \\r\\n \\r\\n(TX26BFM243)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n  \\u003c/channel\\u003e\\r\\n\\u003c/rss\\u003e\\r\\n\\r\\n\"\n}\n"
+    },
+    {
+      "command": "rss contratti-pubblici",
+      "kind": "json_fidelity",
+      "args": [
+        "rss",
+        "contratti-pubblici",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 5a Serie Speciale - Contratti Pubblici - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/22/57/S5/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 5a Serie Speciale - Contratti Pubblici n. 57 del 22-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eCOMUNE DI VINCI\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/TX26BFF245/S5\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eVariante in corso d'opera \\r\\n \\r\\n(TX26BFF245)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eARPA PUGLIA\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/22/TX26BFM243/S5\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eManifestazione di interesse \\r\\n \\r\\n(TX26BFM243)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eThu, 21 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n  \\u003c/channel\\u003e\\r\\n\\u003c/rss\\u003e\\r\\n\\r\\n\"\n}\n"
+    },
+    {
+      "command": "rss contratti-pubblici",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "rss corte-costituzionale",
+      "kind": "help",
+      "args": [
+        "rss",
+        "corte-costituzionale",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Fetch Corte Costituzionale RSS feed\n\nUsage:\n  gazzetta-ufficiale-pp-cli rss corte-costituzionale [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli rss corte-costituzionale\n\nFlags:\n  -h, --help   help for corte-costituzionale\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "rss corte-costituzionale",
+      "kind": "happy_path",
+      "args": [
+        "rss",
+        "corte-costituzionale"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 1a Serie Speciale - Corte Costituzionale - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/20/20/S1/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 1a Serie Speciale - Corte Costituzionale n. 20 del 20-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003en. 77 SENTENZA 23 marzo - 14 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/20/T-260077/S1\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eGiudizio di legittimita' costituzionale in via incidentale. \\r\\n \\r\\nProcesso penale  -  Attuazione  della  delega  per  l'efficienza  del\\r\\n  processo  penale  -  Disposizioni   transitorie   in   materia   di\\r\\n  semplificazione delle attivita' di deposito di  atti,  documenti  e\\r\\n  istanze - Asserita inammissibilita' dell'impugnazione quando l'atto\\r\\n  e' trasmesso  a  un  indirizzo  di  PEC  errato (costituito  da  un\\r\\n  indirizzo  riferibile  al  giudice  competente  per  l'impugnazione\\r\\n  anziche' a quel.........(T-260077)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 13 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003en. 78 SENTENZA 13 aprile - 14 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/20/T-260078/S1\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eGiudizio di legittimita' costituzionale in via incidentale. \\r\\n \\r\\nStraniero - Immigrazione - Trattenimento disposto  dal  questore  del\\r\\n  richiedente   la   protezione   internazionale   -    Formulazione,\\r\\n  debitamente sanzionata, di avvisi  funzionali  all'esercizio  della\\r\\n  facolta'  di  non  rispondere,  incluso  l'avvertimento  circa   la\\r\\n  possibile utilizzazione delle dichiarazioni  contro  chi  le  abbia\\r\\n  rilasciate - Omessa previsione - Successiva udienza di convalida  -\\r\\n  Facolta' del tr.........(T-260078)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 13 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003en. 79 ORDINANZA 13 aprile - 14 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/20/T-260079/S1\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eGiudizio di legittimita' costituzionale in via incidentale. \\r\\n \\r\\nGiudizio costituzionale - Contraddittorio - Intervento di  un  terzo,\\r\\n  quale  persona  danneggiata  del  reato,  nel  giudizio,   in   via\\r\\n  incidentale, avente a oggetto norme  statali  di  adeguamento  allo\\r\\n  Statuto di Roma istitutivo della Corte penale internazionale  (CPI)\\r\\n  - Carenza di un interesse qualificato, inerente in modo  diretto  e\\r\\n  immediato ai rapporti dedotti nei giudizi a quo -  Inammissibilita'\\r\\n  dell'intervento.........(T-260079)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 13 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003en. 80 ORDINANZA 13 aprile - 14 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/20/T-260080/S1\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eGiudizio sull'ammissibilita' di ricorso per conflitto di attribuzione\\r\\ntra poteri dello Stato. \\r\\n \\r\\nReati ministeriali - Procedimento penale a carico di Renato Brunetta,\\r\\n  ministro per la pubblica  amministrazione  all'epoca  dei  fatti  -\\r\\n  Decreto di archiviazione del  Collegio  per  i  reati  ministeriali\\r\\n  (tribunale dei ministri) del 15  dicembre  2022,  in  relazione  al\\r\\n  reato di corruzione - Mancata trasmissio…[truncated]"
+    },
+    {
+      "command": "rss corte-costituzionale",
+      "kind": "json_fidelity",
+      "args": [
+        "rss",
+        "corte-costituzionale",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 1a Serie Speciale - Corte Costituzionale - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/20/20/S1/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 1a Serie Speciale - Corte Costituzionale n. 20 del 20-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003en. 77 SENTENZA 23 marzo - 14 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/20/T-260077/S1\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eGiudizio di legittimita' costituzionale in via incidentale. \\r\\n \\r\\nProcesso penale  -  Attuazione  della  delega  per  l'efficienza  del\\r\\n  processo  penale  -  Disposizioni   transitorie   in   materia   di\\r\\n  semplificazione delle attivita' di deposito di  atti,  documenti  e\\r\\n  istanze - Asserita inammissibilita' dell'impugnazione quando l'atto\\r\\n  e' trasmesso  a  un  indirizzo  di  PEC  errato (costituito  da  un\\r\\n  indirizzo  riferibile  al  giudice  competente  per  l'impugnazione\\r\\n  anziche' a quel.........(T-260077)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 13 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003en. 78 SENTENZA 13 aprile - 14 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/20/T-260078/S1\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eGiudizio di legittimita' costituzionale in via incidentale. \\r\\n \\r\\nStraniero - Immigrazione - Trattenimento disposto  dal  questore  del\\r\\n  richiedente   la   protezione   internazionale   -    Formulazione,\\r\\n  debitamente sanzionata, di avvisi  funzionali  all'esercizio  della\\r\\n  facolta'  di  non  rispondere,  incluso  l'avvertimento  circa   la\\r\\n  possibile utilizzazione delle dichiarazioni  contro  chi  le  abbia\\r\\n  rilasciate - Omessa previsione - Successiva udienza di convalida  -\\r\\n  Facolta' del tr.........(T-260078)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 13 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003en. 79 ORDINANZA 13 aprile - 14 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/20/T-260079/S1\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eGiudizio di legittimita' costituzionale in via incidentale. \\r\\n \\r\\nGiudizio costituzionale - Contraddittorio - Intervento di  un  terzo,\\r\\n  quale  persona  danneggiata  del  reato,  nel  giudizio,   in   via\\r\\n  incidentale, avente a oggetto norme  statali  di  adeguamento  allo\\r\\n  Statuto di Roma istitutivo della Corte penale internazionale  (CPI)\\r\\n  - Carenza di un interesse qualificato, inerente in modo  diretto  e\\r\\n  immediato ai rapporti dedotti nei giudizi a quo -  Inammissibilita'\\r\\n  dell'intervento.........(T-260079)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 13 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003en. 80 ORDINANZA 13 aprile - 14 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/20/T-260080/S1\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eGiudizio sull'ammissibilita' di ricorso per conflitto di attribuzione\\r\\ntra poteri dello Stato. \\r\\n \\r\\nReati ministeriali - Procedimento penale a carico di Renato Brunetta,\\r\\n  ministro per la pubblica  amministrazione  all'epoca  dei  fatti  -\\r\\n  Decreto di archiviazione del  Collegio  per  i  reati  ministeriali\\r\\n  (tribunale dei ministri) del 15  dicembre  2022,  in  relazione  al\\r\\n  reato di corruzione - Mancata trasmissio…[truncated]"
+    },
+    {
+      "command": "rss corte-costituzionale",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "rss parte-seconda",
+      "kind": "help",
+      "args": [
+        "rss",
+        "parte-seconda",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Fetch Parte II - Foglio delle inserzioni RSS feed\n\nUsage:\n  gazzetta-ufficiale-pp-cli rss parte-seconda [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli rss parte-seconda\n\nFlags:\n  -h, --help   help for parte-seconda\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "rss parte-seconda",
+      "kind": "happy_path",
+      "args": [
+        "rss",
+        "parte-seconda"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - Parte Seconda - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/23/59/P2/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - Parte Seconda n. 59 del 23-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eEURO\\u0026amp;amp;PROMOS F.M. SOCIETA' PER AZIONI\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5253/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea ordinaria degli azionisti \\r\\n \\r\\n(TX26AAA5253)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eIL TARI' SOCIETA' CONSORTILE PER AZIONI\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5276/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea ordinaria \\r\\n \\r\\n(TX26AAA5276)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eHIGH QUALITY FOOD S.P.A.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5306/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea straordinaria e ordinaria \\r\\n \\r\\n(TX26AAA5306)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMARINA VILLA IGIEA S.R.L.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5310/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea \\r\\n \\r\\n(TX26AAA5310)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eISTITUTO POPOLARE DEL SALENTO S.P.A. IN LIQUIDAZIONE\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5338/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea ordinaria \\r\\n \\r\\n(TX26AAA5338)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003ePLAVIS LEASE S.R.L. - JULIA PORTFOLIO SOLUTIONS S.R.L.JULIA PORTFOLIO SOLUTIONS S.R.L.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAB5257/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eAtto integrativo di cessione di rapporti giuridici in blocco \\r\\n \\r\\n(TX26AAB5257)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003ePLAVIS LEASE S.R.L. - JULIA PORTFOLIO SOLUTIONS S.R.L.JULIA PORTFOLIO SOLUTIONS S.R.L.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAB5258/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eAtto integrativo di cessione di rapporti giuridici in blocco \\r\\n \\r\\n(TX26AAB5258)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003ePLAVIS LEASE S.R.L. - JULIA PORTFOLIO SOLUTIONS S.R.L.JULIA PORTFOLIO SOLUTIONS S.R.L.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAB5259/P2\\u003c/link\\u003e\\r\\n      \\u…[truncated]"
+    },
+    {
+      "command": "rss parte-seconda",
+      "kind": "json_fidelity",
+      "args": [
+        "rss",
+        "parte-seconda",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - Parte Seconda - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/23/59/P2/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - Parte Seconda n. 59 del 23-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eEURO\\u0026amp;amp;PROMOS F.M. SOCIETA' PER AZIONI\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5253/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea ordinaria degli azionisti \\r\\n \\r\\n(TX26AAA5253)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eIL TARI' SOCIETA' CONSORTILE PER AZIONI\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5276/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea ordinaria \\r\\n \\r\\n(TX26AAA5276)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eHIGH QUALITY FOOD S.P.A.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5306/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea straordinaria e ordinaria \\r\\n \\r\\n(TX26AAA5306)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMARINA VILLA IGIEA S.R.L.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5310/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea \\r\\n \\r\\n(TX26AAA5310)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eISTITUTO POPOLARE DEL SALENTO S.P.A. IN LIQUIDAZIONE\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAA5338/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eConvocazione di assemblea ordinaria \\r\\n \\r\\n(TX26AAA5338)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003ePLAVIS LEASE S.R.L. - JULIA PORTFOLIO SOLUTIONS S.R.L.JULIA PORTFOLIO SOLUTIONS S.R.L.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAB5257/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eAtto integrativo di cessione di rapporti giuridici in blocco \\r\\n \\r\\n(TX26AAB5257)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003ePLAVIS LEASE S.R.L. - JULIA PORTFOLIO SOLUTIONS S.R.L.JULIA PORTFOLIO SOLUTIONS S.R.L.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAB5258/P2\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eAtto integrativo di cessione di rapporti giuridici in blocco \\r\\n \\r\\n(TX26AAB5258)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003ePLAVIS LEASE S.R.L. - JULIA PORTFOLIO SOLUTIONS S.R.L.JULIA PORTFOLIO SOLUTIONS S.R.L.\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/TX26AAB5259/P2\\u003c/link\\u003e\\r\\n      \\u…[truncated]"
+    },
+    {
+      "command": "rss parte-seconda",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "rss regioni",
+      "kind": "help",
+      "args": [
+        "rss",
+        "regioni",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Fetch Regioni RSS feed\n\nUsage:\n  gazzetta-ufficiale-pp-cli rss regioni [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli rss regioni\n\nFlags:\n  -h, --help   help for regioni\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "rss regioni",
+      "kind": "happy_path",
+      "args": [
+        "rss",
+        "regioni"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 3a Serie Speciale - Regioni - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/23/20/S3/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 3a Serie Speciale - Regioni n. 20 del 23-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE - LEGGE REGIONALE 10 dicembre 2025, n. 10\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00004/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eLegge regionale di stabilita' 2026. \\r\\n(26R00004)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE - LEGGE REGIONALE 10 dicembre 2025, n. 11\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00005/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eBilancio  di  previsione  della  Regione   autonoma   Trentino-Alto\\r\\nAdige/Südtirol per gli esercizi finanziari 2026-2028. \\r\\n(26R00005)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE (PROVINCIA AUTONOMA DI TRENTO) - DECRETO DEL PRESIDENTE DELLA PROVINCIA 4 dicembre 2025, n. 75\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00006/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRidefinizione degli ambiti territoriali ai sensi  dell'articolo  5,\\r\\ncomma 3, della legge sulla promozione turistica provinciale 2020. \\r\\n(26R00006)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE (PROVINCIA AUTONOMA DI TRENTO) - DECRETO DEL PRESIDENTE DELLA PROVINCIA 4 dicembre 2025, n. 76\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00007/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eModificazioni del decreto del Presidente della Provincia  22  marzo\\r\\n2021, n. 8-42/Leg. (Regolamento di esecuzione della legge provinciale\\r\\n12 agosto 2020, n. 8 (legge sulla  promozione  turistica  provinciale\\r\\n2020)). \\r\\n(26R00007)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE (PROVINCIA AUTONOMA DI TRENTO) - DECRETO DEL PRESIDENTE DELLA PROVINCIA 4 dicembre 2025, n. 77\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00008/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eIntegrazione del decreto del Presidente della Provincia  10  luglio\\r\\n2009, n. 10-12/Leg. (Regolamento per il  reclutamento  dei  dirigenti\\r\\ndelle istituzioni scolastiche e formative provinciali  (articolo  100\\r\\ndella legge provinciale 7 agosto 2006, n. 5)). \\r\\n(26R00008)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE (PROVINCIA AUTONOMA DI BOLZANO) - LEGGE PROVINCIALE 5 agosto 2025, n. 11\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/25R00314/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eAssestamento del bilancio di previsione della Provincia autonoma di\\r\\nBolzano per l'anno finanziario 2025 e per il …[truncated]"
+    },
+    {
+      "command": "rss regioni",
+      "kind": "json_fidelity",
+      "args": [
+        "rss",
+        "regioni",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 3a Serie Speciale - Regioni - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/23/20/S3/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 3a Serie Speciale - Regioni n. 20 del 23-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE - LEGGE REGIONALE 10 dicembre 2025, n. 10\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00004/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eLegge regionale di stabilita' 2026. \\r\\n(26R00004)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE - LEGGE REGIONALE 10 dicembre 2025, n. 11\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00005/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eBilancio  di  previsione  della  Regione   autonoma   Trentino-Alto\\r\\nAdige/Südtirol per gli esercizi finanziari 2026-2028. \\r\\n(26R00005)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE (PROVINCIA AUTONOMA DI TRENTO) - DECRETO DEL PRESIDENTE DELLA PROVINCIA 4 dicembre 2025, n. 75\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00006/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRidefinizione degli ambiti territoriali ai sensi  dell'articolo  5,\\r\\ncomma 3, della legge sulla promozione turistica provinciale 2020. \\r\\n(26R00006)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE (PROVINCIA AUTONOMA DI TRENTO) - DECRETO DEL PRESIDENTE DELLA PROVINCIA 4 dicembre 2025, n. 76\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00007/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eModificazioni del decreto del Presidente della Provincia  22  marzo\\r\\n2021, n. 8-42/Leg. (Regolamento di esecuzione della legge provinciale\\r\\n12 agosto 2020, n. 8 (legge sulla  promozione  turistica  provinciale\\r\\n2020)). \\r\\n(26R00007)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE (PROVINCIA AUTONOMA DI TRENTO) - DECRETO DEL PRESIDENTE DELLA PROVINCIA 4 dicembre 2025, n. 77\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26R00008/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eIntegrazione del decreto del Presidente della Provincia  10  luglio\\r\\n2009, n. 10-12/Leg. (Regolamento per il  reclutamento  dei  dirigenti\\r\\ndelle istituzioni scolastiche e formative provinciali  (articolo  100\\r\\ndella legge provinciale 7 agosto 2006, n. 5)). \\r\\n(26R00008)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eFri, 22 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGIONE TRENTINO-ALTO ADIGE (PROVINCIA AUTONOMA DI BOLZANO) - LEGGE PROVINCIALE 5 agosto 2025, n. 11\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/25R00314/S3\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eAssestamento del bilancio di previsione della Provincia autonoma di\\r\\nBolzano per l'anno finanziario 2025 e per il …[truncated]"
+    },
+    {
+      "command": "rss regioni",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "rss serie-generale",
+      "kind": "help",
+      "args": [
+        "rss",
+        "serie-generale",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Fetch Serie Generale RSS feed\n\nUsage:\n  gazzetta-ufficiale-pp-cli rss serie-generale [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli rss serie-generale\n\nFlags:\n  -h, --help   help for serie-generale\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "rss serie-generale",
+      "kind": "happy_path",
+      "args": [
+        "rss",
+        "serie-generale"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - Serie Generale - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/23/118/SG/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - Serie Generale n. 118 del 23-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eDECRETO LEGISLATIVO 7 maggio 2026, n.91\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26G00106/SG\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eAttuazione della direttiva (UE) 2024/1499 del Consiglio, del 7 maggio\\r\\n2024, sulle norme riguardanti gli organismi per la parita' in materia\\r\\ndi parita' di trattamento  tra  le  persone  indipendentemente  dalla\\r\\nrazza o dall'origine etnica, tra le persone in materia di occupazione\\r\\ne impiego  indipendentemente  dalla  religione  o  dalle  convinzioni\\r\\npersonali, dalla disabilita', dall'eta' o dall'orientamento  sessuale\\r\\ne tra le donne e gli uomini in materia di  sicurezza  sociale  e  per\\r\\nquanto riguarda l'accesso a beni e servizi e la loro fornitura, e che\\r\\nmodifica le direttive 2000/43/CE e  2004/113/CE,  nonche'  attuazione\\r\\ndella  direttiva  (UE)  2024/1500  del  Parlamento  europeo   e   del\\r\\nConsiglio, del 14 maggio 2024, sulle norme riguardanti gli  organismi\\r\\nper la parita' nel settore della parita' di trattamento e delle  pari\\r\\nopportunita' tra donne e uomini in materia di occupazione e  impiego,\\r\\ne che modifica le direttive 2006/54/CE e 2010/41/UE. (26G00106)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eSat, 23 May 2026 10:00:35 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'AGRICOLTURA, DELLA SOVRANITA' ALIMENTARE E DELLE FORESTE - DECRETO 12 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26A02499/SG\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRiconoscimento  della  organizzazione  di  produttori   della   pesca\\r\\n«Organizzazione produttori tonnieri del Tirreno societa' consortile a\\r\\nr.l.» (in sigla «O.P.T.T. s.c.a.r.l.»), in Salerno. (26A02499)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eSat, 23 May 2026 10:00:32 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'AGRICOLTURA, DELLA SOVRANITA' ALIMENTARE E DELLE FORESTE - DECRETO 18 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26A02547/SG\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRinnovo della designazione del laboratorio Vassanelli Lab s.r.l.,  in\\r\\nBussolengo, al  rilascio  dei  certificati  di  analisi  nel  settore\\r\\nvitivinicolo. (26A02547)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eSat, 23 May 2026 10:00:33 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'AGRICOLTURA, DELLA SOVRANITA' ALIMENTARE E DELLE FORESTE - DECRETO 18 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26A02548/SG\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRinnovo della designazione del laboratorio Vassanelli Lab s.r.l.,  in\\r\\nBussolengo, al  rilascio  dei  certificati  di  analisi  nel  settore\\r\\noleicolo. (26A02548)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eSat, 23 May 2026 10:00:33 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'AGRICOLTURA, DELLA SOVRANITA' ALIMENTARE E DELLE FORESTE - DECRETO 18 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26A02549/SG\\u003c/link\\u0…[truncated]"
+    },
+    {
+      "command": "rss serie-generale",
+      "kind": "json_fidelity",
+      "args": [
+        "rss",
+        "serie-generale",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - Serie Generale - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/23/118/SG/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - Serie Generale n. 118 del 23-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eDECRETO LEGISLATIVO 7 maggio 2026, n.91\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26G00106/SG\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eAttuazione della direttiva (UE) 2024/1499 del Consiglio, del 7 maggio\\r\\n2024, sulle norme riguardanti gli organismi per la parita' in materia\\r\\ndi parita' di trattamento  tra  le  persone  indipendentemente  dalla\\r\\nrazza o dall'origine etnica, tra le persone in materia di occupazione\\r\\ne impiego  indipendentemente  dalla  religione  o  dalle  convinzioni\\r\\npersonali, dalla disabilita', dall'eta' o dall'orientamento  sessuale\\r\\ne tra le donne e gli uomini in materia di  sicurezza  sociale  e  per\\r\\nquanto riguarda l'accesso a beni e servizi e la loro fornitura, e che\\r\\nmodifica le direttive 2000/43/CE e  2004/113/CE,  nonche'  attuazione\\r\\ndella  direttiva  (UE)  2024/1500  del  Parlamento  europeo   e   del\\r\\nConsiglio, del 14 maggio 2024, sulle norme riguardanti gli  organismi\\r\\nper la parita' nel settore della parita' di trattamento e delle  pari\\r\\nopportunita' tra donne e uomini in materia di occupazione e  impiego,\\r\\ne che modifica le direttive 2006/54/CE e 2010/41/UE. (26G00106)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eSat, 23 May 2026 10:00:35 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'AGRICOLTURA, DELLA SOVRANITA' ALIMENTARE E DELLE FORESTE - DECRETO 12 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26A02499/SG\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRiconoscimento  della  organizzazione  di  produttori   della   pesca\\r\\n«Organizzazione produttori tonnieri del Tirreno societa' consortile a\\r\\nr.l.» (in sigla «O.P.T.T. s.c.a.r.l.»), in Salerno. (26A02499)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eSat, 23 May 2026 10:00:32 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'AGRICOLTURA, DELLA SOVRANITA' ALIMENTARE E DELLE FORESTE - DECRETO 18 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26A02547/SG\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRinnovo della designazione del laboratorio Vassanelli Lab s.r.l.,  in\\r\\nBussolengo, al  rilascio  dei  certificati  di  analisi  nel  settore\\r\\nvitivinicolo. (26A02547)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eSat, 23 May 2026 10:00:33 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'AGRICOLTURA, DELLA SOVRANITA' ALIMENTARE E DELLE FORESTE - DECRETO 18 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26A02548/SG\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRinnovo della designazione del laboratorio Vassanelli Lab s.r.l.,  in\\r\\nBussolengo, al  rilascio  dei  certificati  di  analisi  nel  settore\\r\\noleicolo. (26A02548)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eSat, 23 May 2026 10:00:33 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eMINISTERO DELL'AGRICOLTURA, DELLA SOVRANITA' ALIMENTARE E DELLE FORESTE - DECRETO 18 maggio 2026\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/id/2026/05/23/26A02549/SG\\u003c/link\\u0…[truncated]"
+    },
+    {
+      "command": "rss serie-generale",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "rss unione-europea",
+      "kind": "help",
+      "args": [
+        "rss",
+        "unione-europea",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Fetch Unione Europea RSS feed\n\nUsage:\n  gazzetta-ufficiale-pp-cli rss unione-europea [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli rss unione-europea\n\nFlags:\n  -h, --help   help for unione-europea\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "rss unione-europea",
+      "kind": "happy_path",
+      "args": [
+        "rss",
+        "unione-europea"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 2a Serie Speciale - Unione Europea - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/21/39/S2/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 2a Serie Speciale - Unione Europea n. 39 del 21-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGOLAMENTO 11 marzo 2026, n. 687\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/do/gazzetta/unione_europea/3/pdfPaginato?numPagina=5\\u0026amp;dataPubblicazioneGazzetta=20260521\\u0026amp;numeroGazzetta=39\\u0026amp;tipoSerie=S2\\u0026amp;tipoSupplemento=GU\\u0026amp;numeroSupplemento=0\\u0026amp;edizione=0\\u0026amp;elenco30giorni=false\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRegolamento (UE) 2026/687 del Parlamento  europeo  e  del  Consiglio,\\r\\ndell'11 marzo 2026, recante attuazione delle clausole di salvaguardia\\r\\nbilaterali dell'accordo di partenariato  UE-Mercosur  e  dell'accordo\\r\\ninterinale  sugli  scambi  UE-Mercosur  per  i  prodotti  agricoli  -\\r\\nPubblicato il 19 marzo 2026 \\r\\n(26CE1165)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 20 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGOLAMENTO 15 gennaio 2026, n. 137\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/do/gazzetta/unione_europea/3/pdfPaginato?numPagina=19\\u0026amp;dataPubblicazioneGazzetta=20260521\\u0026amp;numeroGazzetta=39\\u0026amp;tipoSerie=S2\\u0026amp;tipoSupplemento=GU\\u0026amp;numeroSupplemento=0\\u0026amp;edizione=0\\u0026amp;elenco30giorni=false\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRegolamento delegato (UE) 2026/137 della Commissione, del 15  gennaio\\r\\n2026, che integra il regolamento (CE) n.  6/2002  del  Consiglio  sui\\r\\ndisegni e modelli dell'Unione europea con  norme  che  specificano  i\\r\\ndettagli di determinati procedimenti riguardanti i disegni e  modelli\\r\\nregistrati  e  abroga  il  regolamento  (CE)   n.   2245/2002   della\\r\\nCommissione - Pubblicato il 19 marzo 2026 \\r\\n(26CE1166)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 20 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGOLAMENTO 15 gennaio 2026, n. 138\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/do/gazzetta/unione_europea/3/pdfPaginato?numPagina=30\\u0026amp;dataPubblicazioneGazzetta=20260521\\u0026amp;numeroGazzetta=39\\u0026amp;tipoSerie=S2\\u0026amp;tipoSupplemento=GU\\u0026amp;numeroSupplemento=0\\u0026amp;edizione=0\\u0026amp;elenco30giorni=false\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRegolamento di esecuzione (UE) 2026/138  della  Commissione,  del  15\\r\\ngennaio 2026, recante modalita' di esecuzione di alcune  disposizioni\\r\\ndel regolamento (CE) n. 6/2002 del Consiglio sui  disegni  e  modelli\\r\\ndell'Unione europea - Pubblicato il 19 marzo 2026 \\r\\n(26CE1167)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 20 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGOLAMENTO 11 marzo 2026, n. 697\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/do/gazzetta/unione_europea/3/pdfPaginato?numPagina=41\\u0026amp;dataPubblicazioneGazzetta=20260521\\u0026amp;numeroGazzetta=39\\u0026amp;tipoSerie=S2\\u0026amp;tipoSupplemento=GU\\u0026amp;numeroSupplemento=0\\u0026amp;edizione=0\\u0026amp;elenco30giorni=false\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRegolamento (UE) 2026/697 del Parlamento  europeo  e  del  Consiglio,\\r\\ndell'11 marzo 2026, sulla cooperazione tra le autorita' di  contrasto\\r\\nincaricate di applicare la dire…[truncated]"
+    },
+    {
+      "command": "rss unione-europea",
+      "kind": "json_fidelity",
+      "args": [
+        "rss",
+        "unione-europea",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"meta\": {\n    \"source\": \"live\"\n  },\n  \"results\": \"\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?\\u003e\\r\\n\\u003crss xmlns:content=\\\"http://purl.org/rss/1.0/modules/content/\\\" version=\\\"2.0\\\"\\u003e\\r\\n  \\u003cchannel\\u003e\\r\\n    \\u003ctitle\\u003eGazzetta Ufficiale - 2a Serie Speciale - Unione Europea - Sommario\\u003c/title\\u003e\\r\\n    \\u003clink\\u003ehttp://www.gazzettaufficiale.it/eli/gu/2026/05/21/39/S2/html\\u003c/link\\u003e\\r\\n    \\u003cdescription\\u003eGazzetta Ufficiale - 2a Serie Speciale - Unione Europea n. 39 del 21-05-2026\\u003c/description\\u003e\\r\\n    \\u003clanguage\\u003eit\\u003c/language\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGOLAMENTO 11 marzo 2026, n. 687\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/do/gazzetta/unione_europea/3/pdfPaginato?numPagina=5\\u0026amp;dataPubblicazioneGazzetta=20260521\\u0026amp;numeroGazzetta=39\\u0026amp;tipoSerie=S2\\u0026amp;tipoSupplemento=GU\\u0026amp;numeroSupplemento=0\\u0026amp;edizione=0\\u0026amp;elenco30giorni=false\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRegolamento (UE) 2026/687 del Parlamento  europeo  e  del  Consiglio,\\r\\ndell'11 marzo 2026, recante attuazione delle clausole di salvaguardia\\r\\nbilaterali dell'accordo di partenariato  UE-Mercosur  e  dell'accordo\\r\\ninterinale  sugli  scambi  UE-Mercosur  per  i  prodotti  agricoli  -\\r\\nPubblicato il 19 marzo 2026 \\r\\n(26CE1165)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 20 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGOLAMENTO 15 gennaio 2026, n. 137\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/do/gazzetta/unione_europea/3/pdfPaginato?numPagina=19\\u0026amp;dataPubblicazioneGazzetta=20260521\\u0026amp;numeroGazzetta=39\\u0026amp;tipoSerie=S2\\u0026amp;tipoSupplemento=GU\\u0026amp;numeroSupplemento=0\\u0026amp;edizione=0\\u0026amp;elenco30giorni=false\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRegolamento delegato (UE) 2026/137 della Commissione, del 15  gennaio\\r\\n2026, che integra il regolamento (CE) n.  6/2002  del  Consiglio  sui\\r\\ndisegni e modelli dell'Unione europea con  norme  che  specificano  i\\r\\ndettagli di determinati procedimenti riguardanti i disegni e  modelli\\r\\nregistrati  e  abroga  il  regolamento  (CE)   n.   2245/2002   della\\r\\nCommissione - Pubblicato il 19 marzo 2026 \\r\\n(26CE1166)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 20 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGOLAMENTO 15 gennaio 2026, n. 138\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/do/gazzetta/unione_europea/3/pdfPaginato?numPagina=30\\u0026amp;dataPubblicazioneGazzetta=20260521\\u0026amp;numeroGazzetta=39\\u0026amp;tipoSerie=S2\\u0026amp;tipoSupplemento=GU\\u0026amp;numeroSupplemento=0\\u0026amp;edizione=0\\u0026amp;elenco30giorni=false\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRegolamento di esecuzione (UE) 2026/138  della  Commissione,  del  15\\r\\ngennaio 2026, recante modalita' di esecuzione di alcune  disposizioni\\r\\ndel regolamento (CE) n. 6/2002 del Consiglio sui  disegni  e  modelli\\r\\ndell'Unione europea - Pubblicato il 19 marzo 2026 \\r\\n(26CE1167)\\u003c/content:encoded\\u003e\\r\\n      \\u003cpubDate\\u003eWed, 20 May 2026 22:00:00 GMT\\u003c/pubDate\\u003e\\r\\n    \\u003c/item\\u003e\\r\\n    \\u003citem\\u003e\\r\\n      \\u003ctitle\\u003eREGOLAMENTO 11 marzo 2026, n. 697\\u003c/title\\u003e\\r\\n      \\u003clink\\u003ehttp://www.gazzettaufficiale.it/do/gazzetta/unione_europea/3/pdfPaginato?numPagina=41\\u0026amp;dataPubblicazioneGazzetta=20260521\\u0026amp;numeroGazzetta=39\\u0026amp;tipoSerie=S2\\u0026amp;tipoSupplemento=GU\\u0026amp;numeroSupplemento=0\\u0026amp;edizione=0\\u0026amp;elenco30giorni=false\\u003c/link\\u003e\\r\\n      \\u003ccontent:encoded\\u003eRegolamento (UE) 2026/697 del Parlamento  europeo  e  del  Consiglio,\\r\\ndell'11 marzo 2026, sulla cooperazione tra le autorita' di  contrasto\\r\\nincaricate di applicare la dire…[truncated]"
+    },
+    {
+      "command": "rss unione-europea",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "sync",
+      "kind": "help",
+      "args": [
+        "sync",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Sync data from the API into a local SQLite database. Supports resumable\nincremental sync (only fetches new data since last sync) and full resync.\nOnce synced, use the 'search' command for instant full-text search.\n\nExit codes \u0026 warnings:\n  Resources the API denies access to (HTTP 403, or HTTP 400 with an\n  access-policy body) are reported as warnings rather than failing the\n  run. In --json mode each is emitted as a {\"event\":\"sync_warning\",...}\n  line carrying status, reason, and message fields, and a final\n  {\"event\":\"sync_summary\",...} aggregates the run.\n\n  Exit 0 when at least one resource synced and no resource flagged in\n  the spec as critical (x-critical: true) failed; non-critical failures\n  emit {\"event\":\"sync_warning\",\"reason\":\"exit_policy_default_changed\",\n  ...} so callers can detect that a partial failure was tolerated. Pass\n  --strict to exit non-zero on any per-resource failure. Exit is always\n  non-zero when every selected resource failed, regardless of --strict.\n\nResource scoping:\n  --resources runs the named top-level resources, plus any parent-keyed\n  dependent whose own name is listed OR whose parent table is listed.\n  Naming a parent therefore cascades to its dependents (so \"sync this\n  parent and its children\" works without listing every nested resource\n  by hand). There is no flag today to suppress the cascade for a named\n  parent. To run a dependent without re-syncing its parent, list only\n  the dependent by name; the parent table must already be populated\n  from a prior sync.\n\nUsage:\n  gazzetta-ufficiale-pp-cli sync [flags]\n\nExamples:\n  # Sync all resources\n  gazzetta-ufficiale-pp-cli sync\n\n  # Sync specific resources only\n  gazzetta-ufficiale-pp-cli sync --resources channels,messages\n\n  # Full resync (ignore previous checkpoint)\n  gazzetta-ufficiale-pp-cli sync --full\n\n  # Incremental sync: only records from the last 7 days\n  gazzetta-ufficiale-pp-cli sync --since 7d\n\n  # Parallel sync with 8 workers\n  gazzetta-ufficiale-pp-cli sync --concurrency 8\n\n  # Latest-only: refresh head of each resource, no historical backfill\n  gazzetta-ufficiale-pp-cli sync --latest-only\n\nFlags:\n      --concurrency int              Number of parallel sync workers (default 4)\n      --db string                    Database path (default: ~/.local/share/gazzetta-ufficiale-pp-cli/data.db)\n      --full                         Full resync (ignore previous checkpoint)\n      --global-param stringArray     Extra query param to inject into every sync request including dependent path-scoped calls (repeatable, key=value). Use when an API requires a scope on every call regardless of path nesting.\n  -h, --help                         help for sync\n      --latest-only                  Refresh head of each resource only; clears resume cursor and caps pages at 1. Mutually exclusive with --since (--since wins).\n      --max-pages int                Maximum pages to fetch per resource (0 = unlimited; cap-hit emits a sync_warning event) (default 100)\n      --param stringArray            Extra query param to inject into flat-list sync requests (repeatable, key=value). Skipped on path-scoped dependent requests so a top-level scope like workspace=\u003cid\u003e does not double up on /parents/\u003cid\u003e/children calls. Use --global-param to inject everywhere. Avoid pagination keys (limit/since/cursor) — overriding them corrupts resume state.\n      --resource-param stringArray   Per-resource extra query param (repeatable, resource:key=value). Wins over --param and --global-param when keys conflict.\n      --resources strings            Comma-separated resource types to sync. Naming a parent also runs its parent-keyed dependents (see Long help for scoping).\n      --since string                 Incremental sync duration (e.g. 7d, 24h, 1w, 30m)\n      --strict                       Exit non-zero on any per-resource failure (default: only critical failures or all-resource failure exit non-zero).\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fie…[truncated]"
+    },
+    {
+      "command": "sync",
+      "kind": "happy_path",
+      "args": [
+        "sync"
+      ],
+      "status": "pass",
+      "output_sample": "{\"event\":\"sync_summary\",\"total_records\":0,\"resources\":0,\"success\":0,\"warned\":0,\"errored\":0,\"duration_ms\":0}\n"
+    },
+    {
+      "command": "sync",
+      "kind": "json_fidelity",
+      "args": [
+        "sync",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\"event\":\"sync_summary\",\"total_records\":0,\"resources\":0,\"success\":0,\"warned\":0,\"errored\":0,\"duration_ms\":0}\n"
+    },
+    {
+      "command": "sync",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "which",
+      "kind": "help",
+      "args": [
+        "which",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "which resolves a natural-language capability query (for example, \"search messages\" or \"stale tickets\") to the best matching command from this CLI's curated feature index.\n\nExit codes:\n  0  at least one match found\n  2  no confident match - the query did not score against any indexed capability; fall back to '--help' or 'search' if this CLI has one\n\nUsage:\n  gazzetta-ufficiale-pp-cli which [query] [flags]\n\nExamples:\n  gazzetta-ufficiale-pp-cli which \"stale tickets\"\n  gazzetta-ufficiale-pp-cli which \"bottleneck\"\n  gazzetta-ufficiale-pp-cli which --limit 1 \"send message\"\n  gazzetta-ufficiale-pp-cli which                                # list the full capability index\n\nFlags:\n  -h, --help        help for which\n      --limit int   Maximum number of matches to return (default 3)\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "which",
+      "kind": "happy_path",
+      "args": null,
+      "status": "skip",
+      "reason": "command path [which] has fewer segments than placeholders (1)"
+    },
+    {
+      "command": "which",
+      "kind": "json_fidelity",
+      "args": null,
+      "status": "skip",
+      "reason": "command path [which] has fewer segments than placeholders (1)"
+    },
+    {
+      "command": "which",
+      "kind": "error_path",
+      "args": [
+        "which",
+        "__printing_press_invalid__",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"matches\": []\n}\n"
+    },
+    {
+      "command": "workflow archive",
+      "kind": "help",
+      "args": [
+        "workflow",
+        "archive",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Archive fetches all syncable resources from the API and stores them in a\nlocal SQLite database. Supports incremental sync (only new data since last run)\nand full resync. After archiving, use 'search' for instant full-text search.\n\nUsage:\n  gazzetta-ufficiale-pp-cli workflow archive [flags]\n\nExamples:\n  # Archive all resources\n  gazzetta-ufficiale-pp-cli workflow archive\n\n  # Full re-archive (ignore previous sync state)\n  gazzetta-ufficiale-pp-cli workflow archive --full\n\nFlags:\n      --db string   Database path (default: ~/.local/share/gazzetta-ufficiale-pp-cli/data.db)\n      --full        Full re-archive (ignore previous sync state)\n  -h, --help        help for archive\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "workflow archive",
+      "kind": "happy_path",
+      "args": [
+        "workflow",
+        "archive"
+      ],
+      "status": "pass",
+      "output_sample": "Archived 0 items across 0 resources to /var/folders/f7/z2bdnss97c1_5qssbs1wpyfc0000gq/T/printing-press-subprocess-898193721/.local/share/gazzetta-ufficiale-pp-cli/data.db\n"
+    },
+    {
+      "command": "workflow archive",
+      "kind": "json_fidelity",
+      "args": [
+        "workflow",
+        "archive",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{\n  \"resources_synced\": 0,\n  \"store_path\": \"/var/folders/f7/z2bdnss97c1_5qssbs1wpyfc0000gq/T/printing-press-subprocess-898193721/.local/share/gazzetta-ufficiale-pp-cli/data.db\",\n  \"timestamp\": \"2026-05-24T14:13:28Z\",\n  \"total_items\": 0\n}\n"
+    },
+    {
+      "command": "workflow archive",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    },
+    {
+      "command": "workflow status",
+      "kind": "help",
+      "args": [
+        "workflow",
+        "status",
+        "--help"
+      ],
+      "status": "pass",
+      "output_sample": "Show local archive status and sync state for all resources\n\nUsage:\n  gazzetta-ufficiale-pp-cli workflow status [flags]\n\nExamples:\n  # Show archive status\n  gazzetta-ufficiale-pp-cli workflow status\n\n  # Show status as JSON\n  gazzetta-ufficiale-pp-cli workflow status --json\n\nFlags:\n      --db string   Database path\n  -h, --help        help for status\n\nGlobal Flags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n      --yes                  Skip confirmation prompts (for agents and scripts)\n"
+    },
+    {
+      "command": "workflow status",
+      "kind": "happy_path",
+      "args": [
+        "workflow",
+        "status"
+      ],
+      "status": "pass",
+      "output_sample": "No archived data. Run 'workflow archive' to sync.\n"
+    },
+    {
+      "command": "workflow status",
+      "kind": "json_fidelity",
+      "args": [
+        "workflow",
+        "status",
+        "--json"
+      ],
+      "status": "pass",
+      "output_sample": "{}\n"
+    },
+    {
+      "command": "workflow status",
+      "kind": "error_path",
+      "args": null,
+      "status": "skip",
+      "reason": "no positional argument"
+    }
+  ],
+  "ran_at": "2026-05-24T14:13:25.755773Z"
+}

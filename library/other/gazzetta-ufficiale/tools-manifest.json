@@ -1,0 +1,77 @@
+{
+  "api_name": "gazzetta-ufficiale",
+  "base_url": "https://www.gazzettaufficiale.it",
+  "description": "Fetch public Gazzetta Ufficiale feeds/pages for Italian regulatory monitoring and downstream Alterego regulatory-watch workflows.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "none"
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "home_get",
+      "description": "Fetch the public home page for reachability and scrape-based discovery.",
+      "method": "GET",
+      "path": "/",
+      "no_auth": true,
+      "params": []
+    },
+    {
+      "name": "rss_concorsi",
+      "description": "Fetch Concorsi ed Esami RSS feed.",
+      "method": "GET",
+      "path": "/rss/S4",
+      "no_auth": true,
+      "params": []
+    },
+    {
+      "name": "rss_contratti_pubblici",
+      "description": "Fetch Contratti Pubblici RSS feed.",
+      "method": "GET",
+      "path": "/rss/S5",
+      "no_auth": true,
+      "params": []
+    },
+    {
+      "name": "rss_corte_costituzionale",
+      "description": "Fetch Corte Costituzionale RSS feed.",
+      "method": "GET",
+      "path": "/rss/S1",
+      "no_auth": true,
+      "params": []
+    },
+    {
+      "name": "rss_parte_seconda",
+      "description": "Fetch Parte II - Foglio delle inserzioni RSS feed.",
+      "method": "GET",
+      "path": "/rss/P2",
+      "no_auth": true,
+      "params": []
+    },
+    {
+      "name": "rss_regioni",
+      "description": "Fetch Regioni RSS feed.",
+      "method": "GET",
+      "path": "/rss/S3",
+      "no_auth": true,
+      "params": []
+    },
+    {
+      "name": "rss_serie_generale",
+      "description": "Fetch Serie Generale RSS feed.",
+      "method": "GET",
+      "path": "/rss/SG",
+      "no_auth": true,
+      "params": []
+    },
+    {
+      "name": "rss_unione_europea",
+      "description": "Fetch Unione Europea RSS feed.",
+      "method": "GET",
+      "path": "/rss/S2",
+      "no_auth": true,
+      "params": []
+    }
+  ]
+}

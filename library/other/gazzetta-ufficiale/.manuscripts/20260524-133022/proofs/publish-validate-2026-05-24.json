@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "cli_name": "gazzetta-ufficiale-pp-cli",
+  "api_name": "gazzetta-ufficiale",
+  "help_output": "Manage gazzetta-ufficiale resources via the gazzetta-ufficiale API.\n\nHighlights (not in the official API docs):\n  • rss serie-generale   Fetch the official Serie Generale RSS feed from the live Gazzetta Ufficiale site.\n  • rss corte-costituzionale   Fetch the official Corte Costituzionale RSS feed.\n  • rss unione-europea   Fetch the official Unione Europea RSS feed.\n  • rss regioni   Fetch the official Regioni RSS feed.\n  • rss concorsi   Fetch the official Concorsi ed Esami RSS feed.\n  • rss contratti-pubblici   Fetch the official Contratti Pubblici RSS feed.\n  • rss parte-seconda   Fetch the official Parte II - Foglio delle inserzioni RSS feed.\n\nAdd --agent to any command for JSON output + non-interactive mode.\nRun 'gazzetta-ufficiale-pp-cli doctor' to verify auth and connectivity.\n\nUsage:\n  gazzetta-ufficiale-pp-cli [command]\n\nAvailable Commands:\n  agent-context Emit structured JSON describing this CLI for agents\n  api           Browse all API endpoints by interface name\n  completion    Generate the autocompletion script for the specified shell\n  doctor        Check CLI health\n  feedback      Record feedback about this CLI (local by default; upstream opt-in)\n  help          Help about any command\n  home          Fetch the public home page for reachability and scrape-based discovery\n  import        Import data from JSONL file via API create/upsert calls\n  profile       Named sets of flags saved for reuse\n  sync          Sync API data to local SQLite for offline search and analysis\n  version       Print version\n  which         Find the command that implements a capability\n  workflow      Compound workflows that combine multiple API operations\n\nFlags:\n      --agent                Set all agent-friendly defaults (--json --compact --no-input --no-color --yes)\n      --compact              Return only key fields (id, name, status, timestamps) for minimal token usage\n      --config string        Config file path\n      --csv                  Output as CSV (table and array responses)\n      --data-source string   Data source for read commands: auto (live with local fallback), live (API only), local (synced data only) (default \"auto\")\n      --deliver string       Route output to a sink: stdout (default), file:\u003cpath\u003e, webhook:\u003curl\u003e\n      --dry-run              Show request without sending\n  -h, --help                 help for gazzetta-ufficiale-pp-cli\n      --human-friendly       Enable colored output and rich formatting\n      --idempotent           Treat already-existing create results as a successful no-op\n      --json                 Output as JSON\n      --no-cache             Bypass response cache\n      --no-color             Disable colored output\n      --no-input             Disable all interactive prompts (for CI/agents)\n      --plain                Output as plain tab-separated text\n      --profile string       Apply values from a saved profile (see 'gazzetta-ufficiale-pp-cli profile list')\n      --quiet                Bare output, one value per line\n      --rate-limit float     Max requests per second (0 to disable)\n      --select string        Comma-separated fields to include in output (e.g. --select id,name,status)\n      --timeout duration     Request timeout (default 30s)\n  -v, --version              version for gazzetta-ufficiale-pp-cli\n      --yes                  Skip confirmation prompts (for agents and scripts)\n\nUse \"gazzetta-ufficiale-pp-cli [command] --help\" for more information about a command.\n",
+  "checks": [
+    {
+      "name": "manifest",
+      "passed": true
+    },
+    {
+      "name": "transcendence",
+      "passed": true
+    },
+    {
+      "name": "phase5",
+      "passed": true
+    },
+    {
+      "name": "go mod tidy",
+      "passed": true
+    },
+    {
+      "name": "govulncheck",
+      "passed": true
+    },
+    {
+      "name": "go vet",
+      "passed": true
+    },
+    {
+      "name": "go build",
+      "passed": true
+    },
+    {
+      "name": "--help",
+      "passed": true
+    },
+    {
+      "name": "--version",
+      "passed": true
+    },
+    {
+      "name": "verify-skill",
+      "passed": true
+    },
+    {
+      "name": "manuscripts",
+      "passed": true,
+      "warning": "no manuscripts found"
+    }
+  ]
+}

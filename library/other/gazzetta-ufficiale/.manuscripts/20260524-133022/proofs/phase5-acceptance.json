@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "api_name": "gazzetta-ufficiale",
+  "run_id": "20260524-133022",
+  "status": "pass",
+  "level": "full",
+  "matrix_size": 55,
+  "tests_passed": 55,
+  "tests_skipped": 30,
+  "auth_context": {
+    "type": "none"
+  }
+}

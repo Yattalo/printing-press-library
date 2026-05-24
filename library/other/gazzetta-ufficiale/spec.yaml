@@ -1,0 +1,89 @@
+name: gazzetta-ufficiale
+description: Fetch public Gazzetta Ufficiale feeds/pages for Italian regulatory monitoring and downstream Alterego regulatory-watch workflows.
+version: "0.1.0"
+kind: synthetic
+spec_source: official
+http_transport: standard
+website_url: "https://www.gazzettaufficiale.it"
+category: regulatory-intelligence
+base_url: "https://www.gazzettaufficiale.it"
+
+auth:
+  type: none
+
+config:
+  format: toml
+  path: "~/.config/gazzetta-ufficiale-pp-cli/config.toml"
+
+resources:
+  rss:
+    description: "Public RSS feeds linked from the official Gazzetta Ufficiale home page"
+    endpoints:
+      serie_generale:
+        method: GET
+        path: "/rss/SG"
+        description: "Fetch Serie Generale RSS feed"
+        response:
+          type: text
+          item: string
+      corte_costituzionale:
+        method: GET
+        path: "/rss/S1"
+        description: "Fetch Corte Costituzionale RSS feed"
+        response:
+          type: text
+          item: string
+      unione_europea:
+        method: GET
+        path: "/rss/S2"
+        description: "Fetch Unione Europea RSS feed"
+        response:
+          type: text
+          item: string
+      regioni:
+        method: GET
+        path: "/rss/S3"
+        description: "Fetch Regioni RSS feed"
+        response:
+          type: text
+          item: string
+      concorsi:
+        method: GET
+        path: "/rss/S4"
+        description: "Fetch Concorsi ed Esami RSS feed"
+        response:
+          type: text
+          item: string
+      contratti_pubblici:
+        method: GET
+        path: "/rss/S5"
+        description: "Fetch Contratti Pubblici RSS feed"
+        response:
+          type: text
+          item: string
+      parte_seconda:
+        method: GET
+        path: "/rss/P2"
+        description: "Fetch Parte II - Foglio delle inserzioni RSS feed"
+        response:
+          type: text
+          item: string
+  home:
+    description: "Gazzetta Ufficiale public HTML pages"
+    endpoints:
+      get:
+        method: GET
+        path: "/"
+        description: "Fetch the public home page for reachability and scrape-based discovery"
+        response:
+          type: text
+          item: string
+
+extra_commands:
+  - name: today
+    description: "Summarize today/recent Gazzetta items from the synced feed"
+  - name: search
+    args: "<query>"
+    description: "Search locally synced Gazzetta feed/page snapshots"
+  - name: sync
+    description: "Sync public Gazzetta feeds/pages into the local store"

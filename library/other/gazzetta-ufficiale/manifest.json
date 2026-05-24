@@ -1,0 +1,27 @@
+{
+  "manifest_version": "0.3",
+  "name": "gazzetta-ufficiale-pp-mcp",
+  "display_name": "Gazzetta Ufficiale",
+  "version": "4.8.0",
+  "description": "Gazzetta Ufficiale API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/gazzetta-ufficiale-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/gazzetta-ufficiale-pp-mcp",
+      "args": []
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-24T13:30:22.381545Z",
+  "printing_press_version": "4.8.0",
+  "api_name": "gazzetta-ufficiale",
+  "display_name": "Gazzetta Ufficiale",
+  "cli_name": "gazzetta-ufficiale-pp-cli",
+  "owner": "yattalo",
+  "printer": "Yattalo",
+  "printer_name": "Yattalo",
+  "spec_path": "/Users/luckyluke/printing-press/catalog/specs/gazzetta-ufficiale-spec.yaml",
+  "spec_format": "internal",
+  "spec_checksum": "sha256:e52f87f07d3d59ee3a56fa287e7855dc21ba300280f47fad4caa6ab2645ec083",
+  "run_id": "20260524-133022",
+  "category": "regulatory-intelligence",
+  "mcp_binary": "gazzetta-ufficiale-pp-mcp",
+  "mcp_tool_count": 8,
+  "mcp_public_tool_count": 8,
+  "mcp_ready": "full",
+  "api_version": "0.1.0",
+  "auth_type": "none",
+  "novel_features": [
+    {
+      "name": "Serie Generale RSS",
+      "command": "rss serie-generale",
+      "description": "Fetch the official Serie Generale RSS feed from the live Gazzetta Ufficiale site."
+    },
+    {
+      "name": "Corte Costituzionale RSS",
+      "command": "rss corte-costituzionale",
+      "description": "Fetch the official Corte Costituzionale RSS feed."
+    },
+    {
+      "name": "Unione Europea RSS",
+      "command": "rss unione-europea",
+      "description": "Fetch the official Unione Europea RSS feed."
+    },
+    {
+      "name": "Regioni RSS",
+      "command": "rss regioni",
+      "description": "Fetch the official Regioni RSS feed."
+    },
+    {
+      "name": "Concorsi RSS",
+      "command": "rss concorsi",
+      "description": "Fetch the official Concorsi ed Esami RSS feed."
+    },
+    {
+      "name": "Contratti Pubblici RSS",
+      "command": "rss contratti-pubblici",
+      "description": "Fetch the official Contratti Pubblici RSS feed."
+    },
+    {
+      "name": "Parte Seconda RSS",
+      "command": "rss parte-seconda",
+      "description": "Fetch the official Parte II - Foglio delle inserzioni RSS feed."
+    }
+  ]
+}
