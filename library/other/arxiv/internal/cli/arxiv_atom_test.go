@@ -81,3 +81,36 @@ func TestParseArxivAtomZeroResults(t *testing.T) {
 		t.Fatalf("expected empty entries array, got %#v from %s", parsed.Entries, string(got))
 	}
 }
+
+func TestParseArxivAtomPassThroughNonAtomJSON(t *testing.T) {
+	input, _ := json.Marshal("plain text response")
+	got, err := parseArxivAtomJSON(input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != string(input) {
+		t.Fatalf("non-Atom JSON should pass through unchanged: %s", got)
+	}
+}
+
+func TestParseArxivAtomInvalidWrappedPayloadReturnsOriginalError(t *testing.T) {
+	input := json.RawMessage(`{"other":"value"}`)
+	got, err := parseArxivAtomJSON(input)
+	if err == nil {
+		t.Fatal("expected original unmarshal error for non-string JSON without results")
+	}
+	if string(got) != string(input) {
+		t.Fatalf("invalid wrapped payload should pass original data through: %s", got)
+	}
+}
+
+func TestParseArxivAtomBadXMLReturnsError(t *testing.T) {
+	input := json.RawMessage(`<feed xmlns="http://www.w3.org/2005/Atom"><entry>`)
+	got, err := parseArxivAtomJSON(input)
+	if err == nil {
+		t.Fatal("expected XML parse error")
+	}
+	if string(got) != string(input) {
+		t.Fatalf("bad XML should pass original data through: %s", got)
+	}
+}
