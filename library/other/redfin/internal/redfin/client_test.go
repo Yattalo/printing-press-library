@@ -208,12 +208,16 @@ func TestParseListingDetail(t *testing.T) {
 }
 
 const fixtureTrends = `{}&&{"version":1,"errorMessage":"Success","resultCode":0,"payload":{
-  "months":[
-    {"period":"2025-01","medianSalePrice":500000,"medianListPrice":510000,"medianDom":15,
-     "monthsOfSupply":2.1,"medianSaleListRatio":0.98,"activeListings":120},
-    {"period":"2025-02","medianSalePrice":505000,"medianListPrice":515000,"medianDom":12,
-     "monthsOfSupply":1.9,"medianSaleListRatio":0.99,"activeListings":135}
-  ]
+  "medianListPrice":"$510K",
+  "medianSalePrice":"$500K",
+  "medianSalePerSqFt":"$250",
+  "medianListPerSqFt":"$260",
+  "avgDaysOnMarket":"44",
+  "medianDom":"15",
+  "numHomesOnMarket":"120",
+  "avgNumOffers":"2.5",
+  "yoySalePerSqft":"-2.3%",
+  "yoyMedianSalePrice":"4.2%"
 }}`
 
 func TestParseTrendsResponse(t *testing.T) {
@@ -221,9 +225,8 @@ func TestParseTrendsResponse(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ParseTrendsResponse: %v", err)
 	}
-	// 2 months × 6 metrics = 12 rows
-	if len(rows) != 12 {
-		t.Fatalf("rows len = %d, want 12", len(rows))
+	if len(rows) != 10 {
+		t.Fatalf("rows len = %d, want 10", len(rows))
 	}
 	for _, r := range rows {
 		if r.Region != "Austin, TX" {

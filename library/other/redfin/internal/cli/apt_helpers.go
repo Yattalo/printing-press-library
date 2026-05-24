@@ -208,7 +208,9 @@ func listingsFromHomesTable(ctx context.Context, db *sql.DB, regionID int64, reg
 
 // upsertListingHome canonicalizes a Listing into the homes table by URL.
 // Used by sync-search and listing detail to keep the homes table populated.
-func upsertListingHome(s *store.Store, l redfin.Listing) error {
+var upsertListingHome = upsertListingHomeDefault
+
+func upsertListingHomeDefault(s *store.Store, l redfin.Listing) error {
 	if l.URL == "" {
 		return nil
 	}
