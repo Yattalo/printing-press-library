@@ -1,0 +1,51 @@
+version: 2
+project_name: bluenext-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: bluenext-pp-cli
+    main: ./cmd/bluenext-pp-cli
+    binary: bluenext-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X bluenext-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: bluenext-pp-mcp
+    main: ./cmd/bluenext-pp-mcp
+    binary: bluenext-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: bluenext-pp-cli
+    repository:
+      owner: yattalo
+      name: homebrew-tap
+    homepage: "https://github.com/yattalo/bluenext-pp-cli"
+    description: "BlueNext Portale dei Servizi (Bluenext Srl). Fatturazione elettronica B2B/PA + SDI + conservazione. CAS SSO."
+    install: |
+      bin.install "bluenext-pp-cli"
+      bin.install "bluenext-pp-mcp"
