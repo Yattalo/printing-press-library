@@ -22,7 +22,7 @@ import (
 // HTTP 404. We bypass the spec-derived client for this one endpoint and call
 // the correct host directly (matching `geocodeLookup` in `location.go`).
 // See mvanhorn/printing-press-library#502.
-const geocodingBaseURL = "https://geocoding-api.open-meteo.com/v1"
+var geocodingBaseURL = "https://geocoding-api.open-meteo.com/v1"
 
 func newGeocodingPromotedCmd(flags *rootFlags) *cobra.Command {
 	var flagCount int

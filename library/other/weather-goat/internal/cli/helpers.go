@@ -44,7 +44,7 @@ func colorEnabled() bool {
 	return isTerminal(os.Stdout)
 }
 
-func isTerminal(w io.Writer) bool {
+var isTerminal = func(w io.Writer) bool {
 	if f, ok := w.(*os.File); ok {
 		fi, err := f.Stat()
 		if err != nil {
