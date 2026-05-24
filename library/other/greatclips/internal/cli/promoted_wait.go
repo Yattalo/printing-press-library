@@ -29,7 +29,7 @@ func newWaitPromotedCmd(flags *rootFlags) *cobra.Command {
 				return err
 			}
 
-			path := "https://www.stylewaretouch.net/api/store/waitTime"
+			path := stylewareAPIBaseURL + "/store/waitTime"
 			// HasStore + non-GET falls through to a live API call here
 			// rather than through resolveRead (GET-only internally); a
 			// body-aware cached read helper is filed as #425 for when a

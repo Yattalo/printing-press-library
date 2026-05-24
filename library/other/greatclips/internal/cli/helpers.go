@@ -7,9 +7,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/mvanhorn/printing-press-library/library/other/greatclips/internal/cliutil"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
-	"github.com/mvanhorn/printing-press-library/library/other/greatclips/internal/cliutil"
 	"io"
 	"os"
 	"sort"
@@ -19,6 +19,8 @@ import (
 )
 
 var As = errors.As
+
+var stylewareAPIBaseURL = "https://www.stylewaretouch.net/api"
 
 // noColor is set by the --no-color flag
 var noColor bool
@@ -42,7 +44,7 @@ func colorEnabled() bool {
 	return isTerminal(os.Stdout)
 }
 
-func isTerminal(w io.Writer) bool {
+var isTerminal = func(w io.Writer) bool {
 	if f, ok := w.(*os.File); ok {
 		fi, err := f.Stat()
 		if err != nil {

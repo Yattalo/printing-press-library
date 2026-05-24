@@ -25,7 +25,7 @@ func newStatusPromotedCmd(flags *rootFlags) *cobra.Command {
 				return err
 			}
 
-			path := "https://www.stylewaretouch.net/api/customer/status"
+			path := stylewareAPIBaseURL + "/customer/status"
 			params := map[string]string{}
 			data, err := c.Get(path, params)
 			if err != nil {
