@@ -42,7 +42,12 @@ func colorEnabled() bool {
 	return isTerminal(os.Stdout)
 }
 
-func isTerminal(w io.Writer) bool {
+// isTerminal is exposed as a variable so tests can monkey-patch it to
+// exercise TTY-only output paths (wantsHumanTable, printAutoTable) that
+// are otherwise unreachable when stdout is a bytes.Buffer or pipe.
+// Default behavior unchanged: real *os.File -> check char device mode;
+// anything else -> false.
+var isTerminal = func(w io.Writer) bool {
 	if f, ok := w.(*os.File); ok {
 		fi, err := f.Stat()
 		if err != nil {
