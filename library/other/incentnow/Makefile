@@ -7,6 +7,7 @@
 #   UCA-Vault/specs/incentnow-test-coverage-report.md.
 COVERAGE_THRESHOLD := 95
 COV_TESTS := 'Incentivemanager|ListRegions|ListAteco|ListAllAteco|ListFilteringParams|ListCustomer|ListGetNotif|GetId|CreateFiltered|AllInc|AllSimple|AllList|NewClient'
+COVERAGE_PROFILE := /tmp/incentnow-cov-$(shell pwd | shasum | awk '{print substr($$1,1,8)}').out
 
 build:
 	go build -o bin/incentnow-pp-cli ./cmd/incentnow-pp-cli
@@ -20,16 +21,16 @@ test-incentnow:
 
 # Generate coverage profile for incentnow-specific files.
 coverage:
-	go test ./internal/cli/ -run $(COV_TESTS) -coverprofile=/tmp/incentnow-cov.out
-	go tool cover -func=/tmp/incentnow-cov.out | grep incentivemanager
+	go test ./internal/cli/ -run $(COV_TESTS) -coverprofile=$(COVERAGE_PROFILE)
+	go tool cover -func=$(COVERAGE_PROFILE) | grep incentivemanager
 	@echo ""
-	@echo "HTML: go tool cover -html=/tmp/incentnow-cov.out -o /tmp/coverage.html && open /tmp/coverage.html"
+	@echo "HTML: go tool cover -html=$(COVERAGE_PROFILE) -o /tmp/coverage.html && open /tmp/coverage.html"
 
 # CI gate: fail if any incentivemanager_*.go file falls below threshold.
 coverage-gate: coverage
 	@echo ""
 	@echo "Enforcing coverage threshold: $(COVERAGE_THRESHOLD)% per incentnow-specific file"
-	@go tool cover -func=/tmp/incentnow-cov.out | grep incentivemanager | awk -v th=$(COVERAGE_THRESHOLD) ' \
+	@go tool cover -func=$(COVERAGE_PROFILE) | grep incentivemanager | awk -v th=$(COVERAGE_THRESHOLD) ' \
 		{ \
 			pct = $$NF; gsub(/%/, "", pct); pct += 0; \
 			if (pct < th) { \

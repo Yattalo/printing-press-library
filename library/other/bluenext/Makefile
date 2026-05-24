@@ -6,6 +6,7 @@
 #   such as impossible JSON marshal errors are tracked instead of hidden.
 COVERAGE_THRESHOLD := 95
 COV_TESTS := 'Bluenext'
+COVERAGE_PROFILE := /tmp/bluenext-cov-$(shell pwd | shasum | awk '{print substr($$1,1,8)}').out
 
 build:
 	go build -o bin/bluenext-pp-cli ./cmd/bluenext-pp-cli
@@ -17,15 +18,15 @@ test-bluenext:
 	go test ./internal/cli/ -run $(COV_TESTS) -v
 
 coverage:
-	go test ./internal/cli/ -run $(COV_TESTS) -coverprofile=/tmp/bluenext-cov.out
-	go tool cover -func=/tmp/bluenext-cov.out | grep 'bluenext_'
+	go test ./internal/cli/ -run $(COV_TESTS) -coverprofile=$(COVERAGE_PROFILE)
+	go tool cover -func=$(COVERAGE_PROFILE) | grep 'bluenext_'
 	@echo ""
-	@echo "HTML: go tool cover -html=/tmp/bluenext-cov.out -o /tmp/coverage.html && open /tmp/coverage.html"
+	@echo "HTML: go tool cover -html=$(COVERAGE_PROFILE) -o /tmp/coverage.html && open /tmp/coverage.html"
 
 coverage-gate: coverage
 	@echo ""
 	@echo "Enforcing coverage threshold: $(COVERAGE_THRESHOLD)% per BlueNext-specific file"
-	@go tool cover -func=/tmp/bluenext-cov.out | grep 'bluenext_' | awk -v th=$(COVERAGE_THRESHOLD) ' \
+	@go tool cover -func=$(COVERAGE_PROFILE) | grep 'bluenext_' | awk -v th=$(COVERAGE_THRESHOLD) ' \
 		{ \
 			pct = $$NF; gsub(/%/, "", pct); pct += 0; \
 			if (pct < th) { \
